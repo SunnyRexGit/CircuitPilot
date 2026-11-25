@@ -1,0 +1,33 @@
+{
+  "reviewDate": "2026-11-18",
+  "sources": {
+    "kento": {"url":"https://www.radiomag.com.de/datasheets/KT-0805-R.pdf","publisher":"KENTO","mirror":true,"revision":"A3 / 2017-05-16 (cover A.2)","page":"PDF p3 / printed 3 of 12","scope":"IF absolute max 20mA, PD 60mW at TA=25C; Vf 1.7..2.4V at IF=20mA. Partial mirrored document; no guarantee inferred at 5mA."},
+    "vishay": {"url":"https://www.vishay.com/docs/20036/dcrcwpe3.pdf","publisher":"Vishay","revision":"07-Nov-2023 / document 20036","page":"p1 technical table; p2 part-number decoder; p5 derating","scope":"CRCW0805-P e3 0.125W at 70C, 150V; F=1%, H=50ppm/K. Not the different 20035 standard-series power table."},
+    "jst": {"url":"https://www.jst-mfg.com/product/pdf/eng/eXH.pdf","publisher":"JST","page":"p1 specifications","scope":"XH series: 250V, 3A only with AWG22; -25..85C including current-induced rise. Mating and wire assembly unverified."},
+    "eda": {"path":"reports/live-m2-acceptance.json","scope":"Realized library UUIDs, supplier/MPN identities and physical pin readback; not datasheet rating evidence."}
+  },
+  "resistor": {
+    "identity":{"libraryUuid":"0819f05c4eef4c71ace90d822a990e87","uuid":"0ad2c73ef6289dce","manufacturerPart":"CRCW08051K00FHEAP","supplierId":"C1854846","datasheet":"https://www.vishay.com/docs/20036/dcrcwpe3.pdf"},
+    "physicalPins":["1","2"],"powerRatedAmbientMaxC":70,
+    "facts":{
+      "resistanceOhm":{"value":1000,"unit":"ohm","source":"vishay p2 part-number decoder + EDA observed MPN","conditions":"1K00 nominal resistance"},
+      "initialTolerance":{"value":0.01,"unit":"ratio","source":"vishay p2 F code","conditions":"Initial resistance; thermal and aging effects require additional envelope"},
+      "ratedPowerW":{"value":0.125,"unit":"W","source":"vishay p1 CRCW0805-P e3 table","conditions":"Ambient <=70C; assembled resistor film <=155C; PCB heat flow must support rating"},
+      "workingVoltageV":{"value":150,"unit":"V","source":"vishay p1 CRCW0805-P e3 table","conditions":"Also constrained by power dissipation"}
+    }
+  },
+  "led": {
+    "identity":{"libraryUuid":"0819f05c4eef4c71ace90d822a990e87","uuid":"3e4f1dead1101bd0","manufacturerPart":"KT-0805R","supplierId":"C2295","datasheet":"https://www.radiomag.com.de/datasheets/KT-0805-R.pdf"},
+    "physicalPins":["1","2"],"pinRoles":{"1":"anode","2":"cathode"},"ratingAmbientC":25,
+    "facts":{
+      "continuousCurrentA":{"value":0.02,"unit":"A","source":"kento PDF p3","conditions":"Absolute maximum continuous IF at TA=25C; not recommended operating target"},
+      "powerW":{"value":0.06,"unit":"W","source":"kento PDF p3","conditions":"Absolute maximum PD at TA=25C"},
+      "forwardVoltage":{"minV":1.7,"maxV":2.4,"testCurrentA":0.02,"ambientC":25,"source":"kento PDF p3","conditions":"At IF=20mA only; excluded from conservative 5mA current audit"}
+    }
+  },
+  "connector": {
+    "identity":{"libraryUuid":"0819f05c4eef4c71ace90d822a990e87","uuid":"a56831cd7412aabc","manufacturerPart":"B2B-XH-A-GU","supplierId":"C265283","datasheet":"https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"},
+    "physicalPins":["1","2"],"pinRoles":{"1":"positive (design assignment)","2":"return (design assignment)"},
+    "facts":{"voltageV":{"value":250,"unit":"V","source":"jst p1","conditions":"Correctly assembled XH connector"},"currentA":{"value":3,"unit":"A","source":"jst p1","conditions":"AWG22 mating assembly only; wire not specified in this design"}}
+  }
+}

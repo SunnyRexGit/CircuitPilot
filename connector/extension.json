@@ -1,0 +1,114 @@
+{
+  "name": "circuitpilot-connector",
+  "uuid": "5ab32bc85c144d36b103f481c7ca4b57",
+  "displayName": "CircuitPilot Connector",
+  "description": "Typed local circuit automation; no arbitrary code execution",
+  "version": "0.1.11",
+  "publisher": "CircuitPilot Contributors",
+  "license": "MIT",
+  "engines": {
+    "eda": ">=3.2.0"
+  },
+  "entry": "./dist/index",
+  "activationEvents": {
+    "onStartupFinished": true
+  },
+  "headerMenus": {
+    "home": [
+      {
+        "id": "circuitpilot-home",
+        "title": "CircuitPilot",
+        "menuItems": [
+          {
+            "id": "circuitpilot-home-configure",
+            "title": "配置 Token 并连接",
+            "registerFn": "configure"
+          },
+          {
+            "id": "circuitpilot-home-connect",
+            "title": "重新连接",
+            "registerFn": "connect"
+          },
+          {
+            "id": "circuitpilot-home-stop",
+            "title": "断开连接",
+            "registerFn": "stop"
+          },
+          {
+            "id": "circuitpilot-home-status",
+            "title": "连接状态",
+            "registerFn": "showStatus"
+          }
+        ]
+      }
+    ],
+    "sch": [
+      {
+        "id": "circuitpilot-sch",
+        "title": "CircuitPilot",
+        "menuItems": [
+          {
+            "id": "circuitpilot-sch-configure",
+            "title": "配置 Token 并连接",
+            "registerFn": "configure"
+          },
+          {
+            "id": "circuitpilot-sch-connect",
+            "title": "重新连接",
+            "registerFn": "connect"
+          },
+          {
+            "id": "circuitpilot-sch-stop",
+            "title": "断开连接",
+            "registerFn": "stop"
+          },
+          {
+            "id": "circuitpilot-sch-status",
+            "title": "连接状态",
+            "registerFn": "showStatus"
+          }
+        ]
+      }
+    ],
+    "pcb": [
+      {
+        "id": "circuitpilot-pcb",
+        "title": "CircuitPilot",
+        "menuItems": [
+          {
+            "id": "circuitpilot-pcb-configure",
+            "title": "配置 Token 并连接",
+            "registerFn": "configure"
+          },
+          {
+            "id": "circuitpilot-pcb-connect",
+            "title": "重新连接",
+            "registerFn": "connect"
+          },
+          {
+            "id": "circuitpilot-pcb-stop",
+            "title": "断开连接",
+            "registerFn": "stop"
+          },
+          {
+            "id": "circuitpilot-pcb-status",
+            "title": "连接状态",
+            "registerFn": "showStatus"
+          }
+        ]
+      }
+    ]
+  },
+  "repository": {
+    "type": "extension-store",
+    "url": ""
+  },
+  "categories": "Other",
+  "keywords": ["CircuitPilot", "MCP", "Circuit"],
+  "images": {
+    "logo": "./images/logo.png"
+  },
+  "homepage": "",
+  "bugs": "",
+  "dependentExtensions": {}
+}

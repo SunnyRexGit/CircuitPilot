@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:circuitpilot:design-spec:1.0",
+  "title": "CircuitPilot DesignSpec",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "name",
+    "goal",
+    "parameters",
+    "modules",
+    "components",
+    "power_nets",
+    "connections",
+    "pcb",
+    "constraints",
+    "unresolved"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "name": { "type": "string", "minLength": 1 },
+    "goal": { "type": "string", "minLength": 1 },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/parameter" }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": { "id": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ref", "role", "module", "identity"],
+        "properties": {
+          "ref": { "type": "string", "minLength": 1 },
+          "role": { "type": "string" },
+          "module": { "type": "string" },
+          "identity": {
+            "oneOf": [
+              { "type": "null" },
+              {
+                "type": "object",
+                "required": ["libraryUuid", "uuid", "datasheet"],
+                "properties": {
+                  "libraryUuid": { "type": "string", "minLength": 1 },
+                  "uuid": { "type": "string", "minLength": 1 },
+                  "datasheet": { "type": "string", "minLength": 1 }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "power_nets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "minV", "maxV"],
+        "properties": {
+          "name": { "type": "string" },
+          "minV": { "type": "number" },
+          "maxV": { "type": "number" }
+        }
+      }
+    },
+    "connections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["net", "pins"],
+        "properties": {
+          "net": { "type": "string", "minLength": 1 },
+          "pins": {
+            "type": "array",
+            "minItems": 2,
+            "items": { "$ref": "#/$defs/pin" }
+          }
+        }
+      }
+    },
+    "pcb": {
+      "type": "object",
+      "required": ["units", "layers", "outline"],
+      "properties": {
+        "units": { "const": "mm" },
+        "layers": { "type": ["integer", "null"], "minimum": 1 },
+        "outline": { "type": ["object", "null"] }
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind"],
+        "properties": { "kind": { "type": "string" } }
+      }
+    },
+    "unresolved": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "pin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "pin"],
+      "properties": {
+        "ref": { "type": "string", "minLength": 1 },
+        "pin": { "type": "string", "minLength": 1 }
+      }
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "unit", "origin", "basis"],
+      "properties": {
+        "value": {},
+        "unit": { "type": "string" },
+        "origin": { "enum": ["explicit", "derived", "unresolved"] },
+        "basis": { "type": "string", "minLength": 1 }
+      },
+      "if": { "properties": { "origin": { "const": "unresolved" } } },
+      "then": { "properties": { "value": { "type": "null" } } }
+    }
+  },
+  "$comment": "JSON shape only. Cross-reference, pin uniqueness, electrical constraints, library authenticity and live readback require separate validation. Logical pin roles are permitted only while unresolved; map them to verified physical numbers before EDA writes."
+}

@@ -1,0 +1,7 @@
+{
+  "profile": "led-1k1",
+  "supplyMinV": 4.75,
+  "supplyMaxV": 5.25,
+  "targetMaxCurrentA": 0.005,
+  "ambientC": 25
+}

@@ -1,0 +1,10 @@
+{
+  "supplyMinV": 4.75,
+  "supplyMaxV": 5.25,
+  "ledVfMinV": 1.8,
+  "ledVfMaxV": 2.2,
+  "targetMaxCurrentA": 0.01,
+  "resistorTolerance": 0.05,
+  "resistorRatedPowerW": 0.125,
+  "maxPowerFraction": 0.5
+}

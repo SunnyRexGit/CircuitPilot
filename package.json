@@ -1,0 +1,35 @@
+{
+  "name": "circuitpilot",
+  "version": "0.1.11",
+  "private": true,
+  "description": "Independent, typed EasyEDA Pro circuit design agent infrastructure",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc && node scripts/dependency-notices.mjs && node scripts/build-connector.mjs",
+    "test": "tsx --test tests/*.test.ts",
+    "bridge": "node dist/bridge/main.js",
+    "mcp": "node dist/mcp/main.js",
+    "test:python": "python -m unittest discover -s engine/tests -v",
+    "test:live": "node scripts/live-probe.mjs",
+    "example:led": "python scripts/led-report.py",
+    "package:release": "python scripts/package-release.py"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "ws": "8.22.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@jlceda/pro-api-types": "0.4.27",
+    "@types/node": "22.20.5",
+    "@types/ws": "8.18.2",
+    "esbuild": "0.25.12",
+    "prettier": "3.9.10",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}
