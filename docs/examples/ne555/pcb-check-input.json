@@ -1,0 +1,2588 @@
+{
+  "pcb": {
+    "units": "mil",
+    "copperLayers": 2,
+    "copperInventory": {
+      "fills": {
+        "observed": true,
+        "count": 0
+      },
+      "pours": {
+        "observed": true,
+        "count": 0
+      },
+      "poured": {
+        "observed": true,
+        "count": 0
+      },
+      "regions": {
+        "observed": true,
+        "count": 0
+      },
+      "objects": {
+        "observed": true,
+        "count": 0
+      }
+    },
+    "emptyOfUnsupportedObjects": true,
+    "boardOutline": {
+      "lines": [],
+      "arcs": [],
+      "polylines": [
+        {
+          "primitiveId": "feaf17c32bcddff5",
+          "net": null,
+          "layer": 11,
+          "lineWidth": 1,
+          "polygon": [
+            0,
+            0,
+            "L",
+            0,
+            1377.9528,
+            1968.5039,
+            1377.9528,
+            1968.5039,
+            0,
+            0,
+            0
+          ],
+          "primitiveType": "Polyline"
+        }
+      ],
+      "coverage": "layer 11 line/arc/polyline only; other shapes not evaluated"
+    },
+    "lines": [
+      {
+        "primitiveId": "0e5e7c9b7a7e0b20",
+        "net": "OUT",
+        "layer": 1,
+        "startX": 1690.9157,
+        "startY": 1141.7171,
+        "endX": 1690.9157,
+        "endY": 1100.8572,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "c34e61b1af3e3a86",
+        "net": "LED_OUT_A",
+        "layer": 1,
+        "startX": 1771.6655,
+        "startY": 905.4976999999999,
+        "endX": 1771.6655,
+        "endY": 1097.0472,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "127c49c9afcd1e10",
+        "net": "LED_OUT_A",
+        "layer": 1,
+        "startX": 1771.6655,
+        "startY": 1097.0472,
+        "endX": 1773.6155000000003,
+        "endY": 1098.9972,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "5fcd04ad04d33bd8",
+        "net": "LED_OUT_A",
+        "layer": 1,
+        "startX": 1773.6155000000003,
+        "startY": 1098.9972,
+        "endX": 1773.6155000000003,
+        "endY": 1141.7171,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "a19b4d80ebb94b5c",
+        "net": "GND",
+        "layer": 1,
+        "startX": 234.2294,
+        "startY": 1141.7171,
+        "endX": 234.2294,
+        "endY": 1100.8572,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "ad4b2c3acd34a766",
+        "net": "LED_PWR_A",
+        "layer": 1,
+        "startX": 314.9792,
+        "startY": 905.4976999999999,
+        "endX": 314.9792,
+        "endY": 1097.0472,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "a5578a4a185c6f13",
+        "net": "LED_PWR_A",
+        "layer": 1,
+        "startX": 314.9792,
+        "startY": 1097.0472,
+        "endX": 316.9292,
+        "endY": 1098.9972,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "567cc8ead0592d63",
+        "net": "LED_PWR_A",
+        "layer": 1,
+        "startX": 316.9292,
+        "startY": 1098.9972,
+        "endX": 316.9292,
+        "endY": 1141.7171,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "d380bf6c3252714a",
+        "net": "DISCH",
+        "layer": 1,
+        "startX": 1397.6464,
+        "startY": 1102.3472,
+        "endX": 1397.6464,
+        "endY": 1060.0673,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "ccfce3d83ac5d14c",
+        "net": "DISCH",
+        "layer": 1,
+        "startX": 1397.6464,
+        "startY": 1060.0673,
+        "endX": 1377.9265,
+        "endY": 1040.3474,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "d2e0c1c4ad56e159",
+        "net": "DISCH",
+        "layer": 1,
+        "startX": 1377.9265,
+        "startY": 1040.3474,
+        "endX": 1377.9265,
+        "endY": 926.6076,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "1894680c804d2dfe",
+        "net": "DISCH",
+        "layer": 1,
+        "startX": 1377.9265,
+        "startY": 926.6076,
+        "endX": 1355.1866,
+        "endY": 903.8677,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "9548bca5a1ac7fd3",
+        "net": "TIMING",
+        "layer": 2,
+        "startX": 934.2776000000001,
+        "startY": 558.6686,
+        "endX": 1034.2774,
+        "endY": 658.6683,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "c62abaed42e34bea",
+        "net": "TIMING",
+        "layer": 2,
+        "startX": 1034.2774,
+        "startY": 658.6683,
+        "endX": 1034.2774,
+        "endY": 858.6678,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "058cb4826fc4952e",
+        "net": "TIMING",
+        "layer": 1,
+        "startX": 934.2776000000001,
+        "startY": 558.6686,
+        "endX": 1138.6271,
+        "endY": 354.31910000000005,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "588f8b3f03e67f48",
+        "net": "TIMING",
+        "layer": 1,
+        "startX": 1138.6271,
+        "startY": 354.31910000000005,
+        "endX": 1338.6066,
+        "endY": 354.31910000000005,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "139f7ac976fd0c44",
+        "net": "TIMING",
+        "layer": 1,
+        "startX": 1456.6662999999999,
+        "startY": 866.1278,
+        "endX": 1456.6662999999999,
+        "endY": 823.8479,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "77a7a6f1730a4eef",
+        "net": "TIMING",
+        "layer": 1,
+        "startX": 1456.6662999999999,
+        "startY": 823.8479,
+        "endX": 1444.1662999999999,
+        "endY": 811.3479,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "697c98d7cb5c64da",
+        "net": "TIMING",
+        "layer": 1,
+        "startX": 1444.1662999999999,
+        "startY": 811.3479,
+        "endX": 1081.5973,
+        "endY": 811.3479,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "9ab526994e1dccf3",
+        "net": "TIMING",
+        "layer": 1,
+        "startX": 1081.5973,
+        "startY": 811.3479,
+        "endX": 1034.2774,
+        "endY": 858.6678,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "ea8cbc462f7a293e",
+        "net": "CONT",
+        "layer": 2,
+        "startX": 1134.2771,
+        "startY": 858.6678,
+        "endX": 1334.8366,
+        "endY": 658.1083,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "731ba2f06299f616",
+        "net": "CONT",
+        "layer": 2,
+        "startX": 1334.8366,
+        "startY": 658.1083,
+        "endX": 1334.8366,
+        "endY": 630.5384,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "5980cd9f12af6367",
+        "net": "CONT",
+        "layer": 1,
+        "startX": 1334.8366,
+        "startY": 630.5384,
+        "endX": 1338.5966000000003,
+        "endY": 626.7784,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "92e1c0c74b80869d",
+        "net": "CONT",
+        "layer": 1,
+        "startX": 1338.5966000000003,
+        "startY": 626.7784,
+        "endX": 1338.5966000000003,
+        "endY": 590.5585,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "252abab1985a1491",
+        "net": "OUT",
+        "layer": 1,
+        "startX": 1034.2774,
+        "startY": 558.6686,
+        "endX": 1194.937,
+        "endY": 398.009,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "5e0e7a733452d7cb",
+        "net": "OUT",
+        "layer": 1,
+        "startX": 1194.937,
+        "startY": 398.009,
+        "endX": 1659.8758,
+        "endY": 398.009,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "4a75aef2b53b688a",
+        "net": "OUT",
+        "layer": 1,
+        "startX": 1659.8758,
+        "startY": 398.009,
+        "endX": 1782.3055,
+        "endY": 275.5793,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "060e3f37e25dc9be",
+        "net": "OUT",
+        "layer": 2,
+        "startX": 1782.3055,
+        "startY": 275.5793,
+        "endX": 1782.3055,
+        "endY": 1009.4674,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "2a7b3d7e2f34f11b",
+        "net": "OUT",
+        "layer": 2,
+        "startX": 1782.3055,
+        "startY": 1009.4674,
+        "endX": 1690.9157,
+        "endY": 1100.8572,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "da72f9b819dfe0bf",
+        "net": "VCC",
+        "layer": 1,
+        "startX": 286.1893,
+        "startY": 275.5793,
+        "endX": 511.78870000000006,
+        "endY": 275.5793,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "df105bc5acf0d2f6",
+        "net": "VCC",
+        "layer": 1,
+        "startX": 834.2779,
+        "startY": 858.6678,
+        "endX": 712.5782000000002,
+        "endY": 858.6678,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "174243755df81535",
+        "net": "VCC",
+        "layer": 1,
+        "startX": 712.5782000000002,
+        "startY": 858.6678,
+        "endX": 629.9484,
+        "endY": 776.038,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "25b3f18fc9aea7a0",
+        "net": "VCC",
+        "layer": 1,
+        "startX": 236.2394,
+        "startY": 905.4976999999999,
+        "endX": 236.2394,
+        "endY": 863.2178,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "137bb5077acc05f0",
+        "net": "VCC",
+        "layer": 1,
+        "startX": 236.2394,
+        "startY": 863.2178,
+        "endX": 323.41920000000005,
+        "endY": 776.038,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "d6e2b635ef56dc03",
+        "net": "VCC",
+        "layer": 1,
+        "startX": 323.41920000000005,
+        "startY": 776.038,
+        "endX": 629.9484,
+        "endY": 776.038,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "dc18db54b413d98e",
+        "net": "VCC",
+        "layer": 1,
+        "startX": 629.9484,
+        "startY": 776.038,
+        "endX": 629.9484,
+        "endY": 748.0481,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "5e1f82107efbb5ed",
+        "net": "GND",
+        "layer": 1,
+        "startX": 834.2779,
+        "startY": 558.6686,
+        "endX": 740.5881,
+        "endY": 558.6686,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "8db83e8c8684820d",
+        "net": "GND",
+        "layer": 1,
+        "startX": 740.5881,
+        "startY": 558.6686,
+        "endX": 629.9484,
+        "endY": 669.3083,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "78db8e6ec64bd7ed",
+        "net": "GND",
+        "layer": 1,
+        "startX": 1417.3363999999997,
+        "startY": 590.5585,
+        "endX": 1375.6565,
+        "endY": 548.8786,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "cc71c6186552af6c",
+        "net": "GND",
+        "layer": 1,
+        "startX": 1375.6565,
+        "startY": 548.8786,
+        "endX": 1281.6367,
+        "endY": 548.8786,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "9a567086906cd8ab",
+        "net": "GND",
+        "layer": 1,
+        "startX": 1281.6367,
+        "startY": 548.8786,
+        "endX": 1226.2669,
+        "endY": 604.2485,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "983b18b3621a07d5",
+        "net": "GND",
+        "layer": 1,
+        "startX": 1226.2669,
+        "startY": 604.2485,
+        "endX": 879.8578,
+        "endY": 604.2485,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "76eba014a0788b4f",
+        "net": "GND",
+        "layer": 1,
+        "startX": 879.8578,
+        "startY": 604.2485,
+        "endX": 834.2779,
+        "endY": 558.6686,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "3984e2ec9da93971",
+        "net": "GND",
+        "layer": 1,
+        "startX": 1417.3464,
+        "startY": 354.31910000000005,
+        "endX": 1603.5659,
+        "endY": 354.31910000000005,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "8db8a866d7664b48",
+        "net": "GND",
+        "layer": 1,
+        "startX": 1603.5659,
+        "startY": 354.31910000000005,
+        "endX": 1682.3057,
+        "endY": 275.5793,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "2795a4f699b393a8",
+        "net": "GND",
+        "layer": 1,
+        "startX": 1417.3464,
+        "startY": 354.31910000000005,
+        "endX": 1374.0564999999997,
+        "endY": 311.0292,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "9e356a9c159960ab",
+        "net": "GND",
+        "layer": 1,
+        "startX": 1374.0564999999997,
+        "startY": 311.0292,
+        "endX": 855.1977999999999,
+        "endY": 311.0292,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "93bef61d5784f073",
+        "net": "GND",
+        "layer": 1,
+        "startX": 855.1977999999999,
+        "startY": 311.0292,
+        "endX": 740.5881,
+        "endY": 425.63890000000004,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "fa01aa896dac5d4c",
+        "net": "GND",
+        "layer": 1,
+        "startX": 740.5881,
+        "startY": 558.6686,
+        "endX": 740.5881,
+        "endY": 425.63890000000004,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "9e03904a0c116f75",
+        "net": "GND",
+        "layer": 2,
+        "startX": 186.1895,
+        "startY": 275.5793,
+        "endX": 186.1895,
+        "endY": 1052.8173,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "9e2c743fa5a451fe",
+        "net": "GND",
+        "layer": 2,
+        "startX": 186.1895,
+        "startY": 1052.8173,
+        "endX": 234.2294,
+        "endY": 1100.8572,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "1545bfaf0e427ae4",
+        "net": "VCC",
+        "layer": 1,
+        "startX": 1318.9066,
+        "startY": 1102.3472,
+        "endX": 1318.9066,
+        "endY": 1123.4871,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "f5013faa7c206ad7",
+        "net": "VCC",
+        "layer": 1,
+        "startX": 1318.9066,
+        "startY": 1123.4871,
+        "endX": 1318.9066,
+        "endY": 1141.1071,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "d2f651c90a94adee",
+        "net": "VCC",
+        "layer": 1,
+        "startX": 1318.9066,
+        "startY": 1141.1071,
+        "endX": 1322.4266,
+        "endY": 1144.6271,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "db575fbdae17c25e",
+        "net": "VCC",
+        "layer": 1,
+        "startX": 1322.4266,
+        "startY": 1144.6271,
+        "endX": 1435.0664000000002,
+        "endY": 1144.6271,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "5586622f54c472b0",
+        "net": "VCC",
+        "layer": 1,
+        "startX": 1435.0664000000002,
+        "startY": 1144.6271,
+        "endX": 1655.4658,
+        "endY": 924.2277,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "1eafaedf5ddcdeb8",
+        "net": "VCC",
+        "layer": 1,
+        "startX": 1655.4658,
+        "startY": 924.2277,
+        "endX": 1655.4658,
+        "endY": 909.0177,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "b278591259f43e13",
+        "net": "VCC",
+        "layer": 1,
+        "startX": 1655.4658,
+        "startY": 909.0177,
+        "endX": 1658.9858,
+        "endY": 905.4976999999999,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "f1a7e7840dee232e",
+        "net": "VCC",
+        "layer": 1,
+        "startX": 1658.9858,
+        "startY": 905.4976999999999,
+        "endX": 1692.9257000000002,
+        "endY": 905.4976999999999,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "25600ea939a4b460",
+        "net": "VCC",
+        "layer": 1,
+        "startX": 1318.9066,
+        "startY": 1123.4871,
+        "endX": 1099.0972,
+        "endY": 1123.4871,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "b0c358dc5e47517e",
+        "net": "VCC",
+        "layer": 1,
+        "startX": 1099.0972,
+        "startY": 1123.4871,
+        "endX": 834.2779,
+        "endY": 858.6678,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "04e8083f0a14ca00",
+        "net": "VCC",
+        "layer": 2,
+        "startX": 286.1893,
+        "startY": 275.5793,
+        "endX": 522.8987,
+        "endY": 512.2887,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "da4c7b2c3bd5c759",
+        "net": "VCC",
+        "layer": 2,
+        "startX": 786.238,
+        "startY": 512.2987,
+        "endX": 1087.9072,
+        "endY": 512.2987,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "ee4c4cee084e9ec8",
+        "net": "VCC",
+        "layer": 2,
+        "startX": 1087.9072,
+        "startY": 512.2987,
+        "endX": 1134.2771,
+        "endY": 558.6686,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "792cff5bf536ea86",
+        "net": "VCC",
+        "layer": 2,
+        "startX": 786.238,
+        "startY": 512.2987,
+        "endX": 786.238,
+        "endY": 810.6279,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "84c530dd9a1a8589",
+        "net": "VCC",
+        "layer": 2,
+        "startX": 786.238,
+        "startY": 810.6279,
+        "endX": 834.2779,
+        "endY": 858.6678,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "af5e3392b1caf965",
+        "net": "GND",
+        "layer": 1,
+        "startX": 590.5285,
+        "startY": 290.5793,
+        "endX": 549.2686,
+        "endY": 331.8392,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "14dbef3fc7165c51",
+        "net": "GND",
+        "layer": 1,
+        "startX": 549.2686,
+        "startY": 331.8392,
+        "endX": 242.4494,
+        "endY": 331.8392,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "f316b6ab33846ab5",
+        "net": "GND",
+        "layer": 1,
+        "startX": 242.4494,
+        "startY": 331.8392,
+        "endX": 186.1895,
+        "endY": 275.5793,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "ce6061b9f370e8d4",
+        "net": "GND",
+        "layer": 1,
+        "startX": 740.5881,
+        "startY": 425.63890000000004,
+        "endX": 646.7884000000001,
+        "endY": 331.8392,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "b5eeca3ba5058646",
+        "net": "GND",
+        "layer": 1,
+        "startX": 646.7884000000001,
+        "startY": 331.8392,
+        "endX": 631.7884,
+        "endY": 331.8392,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "e625c9c133e64fd9",
+        "net": "GND",
+        "layer": 1,
+        "startX": 631.7884,
+        "startY": 331.8392,
+        "endX": 590.5285,
+        "endY": 290.5793,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "0088f0d56b780fca",
+        "net": "GND",
+        "layer": 1,
+        "startX": 590.5285,
+        "startY": 290.5793,
+        "endX": 590.5285,
+        "endY": 275.5793,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "daff0871136b891d",
+        "net": "DISCH",
+        "layer": 1,
+        "startX": 1377.9265,
+        "startY": 866.1278,
+        "endX": 1377.9265,
+        "endY": 881.1278,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "3d54626cd2aec14e",
+        "net": "DISCH",
+        "layer": 1,
+        "startX": 1377.9265,
+        "startY": 881.1278,
+        "endX": 1355.1866,
+        "endY": 903.8677,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "33768ff2d664352f",
+        "net": "DISCH",
+        "layer": 1,
+        "startX": 1355.1866,
+        "startY": 903.8677,
+        "endX": 979.4775,
+        "endY": 903.8677,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "bcd307e03ef337d5",
+        "net": "DISCH",
+        "layer": 1,
+        "startX": 979.4775,
+        "startY": 903.8677,
+        "endX": 934.2776000000001,
+        "endY": 858.6678,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      },
+      {
+        "primitiveId": "e43e2e37e9df756a",
+        "net": "VCC",
+        "layer": 2,
+        "startX": 522.8987,
+        "startY": 512.2887,
+        "endX": 786.238,
+        "endY": 512.2987,
+        "lineWidth": 10,
+        "primitiveType": "Line"
+      }
+    ],
+    "arcs": [],
+    "polylines": [
+      {
+        "primitiveId": "feaf17c32bcddff5",
+        "net": null,
+        "layer": 11,
+        "lineWidth": 1,
+        "polygon": [
+          0,
+          0,
+          "L",
+          0,
+          1377.9528,
+          1968.5039,
+          1377.9528,
+          1968.5039,
+          0,
+          0,
+          0
+        ],
+        "primitiveType": "Polyline"
+      }
+    ],
+    "vias": [
+      {
+        "primitiveId": "f70af5b71b573583",
+        "x": 1690.9157,
+        "y": 1100.8572,
+        "net": "OUT",
+        "holeDiameter": 12,
+        "diameter": 24,
+        "primitiveType": "Via"
+      },
+      {
+        "primitiveId": "66b96dc73e177761",
+        "x": 234.2294,
+        "y": 1100.8572,
+        "net": "GND",
+        "holeDiameter": 12,
+        "diameter": 24,
+        "primitiveType": "Via"
+      },
+      {
+        "primitiveId": "85b0cd0d33b63065",
+        "x": 1334.8366,
+        "y": 630.5384,
+        "net": "CONT",
+        "holeDiameter": 12,
+        "diameter": 24,
+        "primitiveType": "Via"
+      }
+    ],
+    "components": [
+      {
+        "primitiveId": "31a73094f3a53b1e",
+        "designator": "C1",
+        "x": 1377.9718,
+        "y": 354.3223,
+        "rotation": 0,
+        "layer": 1
+      },
+      {
+        "primitiveId": "b53e6a9e1596b33f",
+        "designator": "C2",
+        "x": 1377.9608000000003,
+        "y": 590.5553,
+        "rotation": 0,
+        "layer": 1
+      },
+      {
+        "primitiveId": "8c558c3a569c6b79",
+        "designator": "C3",
+        "x": 629.9523,
+        "y": 708.675,
+        "rotation": -90.00000000000001,
+        "layer": 1
+      },
+      {
+        "primitiveId": "0ae0fca9445c8a7d",
+        "designator": "C4",
+        "x": 551.1611,
+        "y": 275.5822,
+        "rotation": 0,
+        "layer": 1
+      },
+      {
+        "primitiveId": "0063938b9e7692ed",
+        "designator": "D1",
+        "x": 1732.2624999999998,
+        "y": 1141.7184,
+        "rotation": 0,
+        "layer": 1
+      },
+      {
+        "primitiveId": "a3bf16272efb326b",
+        "designator": "D2",
+        "x": 275.5806,
+        "y": 1141.7184,
+        "rotation": 0,
+        "layer": 1
+      },
+      {
+        "primitiveId": "b1504aa9cbfb68f3",
+        "designator": "J1",
+        "x": 236.1895,
+        "y": 275.5822,
+        "rotation": 0,
+        "layer": 1
+      },
+      {
+        "primitiveId": "a1df1addaae88df9",
+        "designator": "J2",
+        "x": 1732.3025000000002,
+        "y": 275.5767,
+        "rotation": 0,
+        "layer": 1
+      },
+      {
+        "primitiveId": "96e6be2efa97887d",
+        "designator": "R1",
+        "x": 1358.2756999999997,
+        "y": 1102.3538,
+        "rotation": 0,
+        "layer": 1
+      },
+      {
+        "primitiveId": "ba24f23fcbde868e",
+        "designator": "R2",
+        "x": 1417.3018,
+        "y": 866.1333,
+        "rotation": 0,
+        "layer": 1
+      },
+      {
+        "primitiveId": "125ad0ee8c0302a5",
+        "designator": "R3",
+        "x": 1732.2915,
+        "y": 905.4979000000001,
+        "rotation": 0,
+        "layer": 1
+      },
+      {
+        "primitiveId": "254cb3aad1b8e068",
+        "designator": "R4",
+        "x": 275.6096,
+        "y": 905.4979000000001,
+        "rotation": 0,
+        "layer": 1
+      },
+      {
+        "primitiveId": "8e1f2101cfeaf502",
+        "designator": "U1",
+        "x": 984.281,
+        "y": 708.6654999999998,
+        "rotation": 0,
+        "layer": 1
+      }
+    ],
+    "componentPads": [
+      {
+        "primitiveId": "0063938b9e7692ede18",
+        "parentComponentPrimitiveId": "0063938b9e7692ed",
+        "padNumber": "2",
+        "x": 1690.9,
+        "y": 1141.7,
+        "rotation": 180,
+        "net": "OUT",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          39.4,
+          55.1,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "0063938b9e7692ede19",
+        "parentComponentPrimitiveId": "0063938b9e7692ed",
+        "padNumber": "1",
+        "x": 1773.6,
+        "y": 1141.7,
+        "rotation": 180,
+        "net": "LED_OUT_A",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          39.4,
+          55.1,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "0ae0fca9445c8a7de15",
+        "parentComponentPrimitiveId": "0ae0fca9445c8a7d",
+        "padNumber": "2",
+        "x": 590.5,
+        "y": 275.6,
+        "rotation": 0,
+        "net": "GND",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          55.5,
+          53.1,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "0ae0fca9445c8a7de16",
+        "parentComponentPrimitiveId": "0ae0fca9445c8a7d",
+        "padNumber": "1",
+        "x": 511.8,
+        "y": 275.6,
+        "rotation": 0,
+        "net": "VCC",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          55.5,
+          53.1,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "125ad0ee8c0302a5e10",
+        "parentComponentPrimitiveId": "125ad0ee8c0302a5",
+        "padNumber": "2",
+        "x": 1771.7,
+        "y": 905.5,
+        "rotation": 0,
+        "net": "LED_OUT_A",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          44.6,
+          54.2,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "125ad0ee8c0302a5e11",
+        "parentComponentPrimitiveId": "125ad0ee8c0302a5",
+        "padNumber": "1",
+        "x": 1692.9,
+        "y": 905.5,
+        "rotation": 0,
+        "net": "VCC",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          44.6,
+          54.2,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "254cb3aad1b8e068e10",
+        "parentComponentPrimitiveId": "254cb3aad1b8e068",
+        "padNumber": "2",
+        "x": 315,
+        "y": 905.5,
+        "rotation": 0,
+        "net": "LED_PWR_A",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          44.6,
+          54.2,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "254cb3aad1b8e068e11",
+        "parentComponentPrimitiveId": "254cb3aad1b8e068",
+        "padNumber": "1",
+        "x": 236.2,
+        "y": 905.5,
+        "rotation": 0,
+        "net": "VCC",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          44.6,
+          54.2,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "31a73094f3a53b1ee15",
+        "parentComponentPrimitiveId": "31a73094f3a53b1e",
+        "padNumber": "2",
+        "x": 1417.3,
+        "y": 354.3,
+        "rotation": 0,
+        "net": "GND",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          55.5,
+          53.1,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "31a73094f3a53b1ee16",
+        "parentComponentPrimitiveId": "31a73094f3a53b1e",
+        "padNumber": "1",
+        "x": 1338.6,
+        "y": 354.3,
+        "rotation": 0,
+        "net": "TIMING",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          55.5,
+          53.1,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "8c558c3a569c6b79e15",
+        "parentComponentPrimitiveId": "8c558c3a569c6b79",
+        "padNumber": "2",
+        "x": 630,
+        "y": 669.3,
+        "rotation": -90.00000000000001,
+        "net": "GND",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          55.5,
+          53.1,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "8c558c3a569c6b79e16",
+        "parentComponentPrimitiveId": "8c558c3a569c6b79",
+        "padNumber": "1",
+        "x": 630,
+        "y": 748,
+        "rotation": -90.00000000000001,
+        "net": "VCC",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          55.5,
+          53.1,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "8e1f2101cfeaf502e10",
+        "parentComponentPrimitiveId": "8e1f2101cfeaf502",
+        "padNumber": "3",
+        "x": 1034.3,
+        "y": 558.7,
+        "rotation": 90,
+        "net": "OUT",
+        "layer": 12,
+        "pad": [
+          "ELLIPSE",
+          59.1,
+          59.1
+        ],
+        "hole": [
+          "ROUND",
+          3.5433999999999997,
+          3.5433999999999997
+        ],
+        "metallization": true
+      },
+      {
+        "primitiveId": "8e1f2101cfeaf502e11",
+        "parentComponentPrimitiveId": "8e1f2101cfeaf502",
+        "padNumber": "4",
+        "x": 1134.3,
+        "y": 558.7,
+        "rotation": 90,
+        "net": "VCC",
+        "layer": 12,
+        "pad": [
+          "ELLIPSE",
+          59.1,
+          59.1
+        ],
+        "hole": [
+          "ROUND",
+          3.5433999999999997,
+          3.5433999999999997
+        ],
+        "metallization": true
+      },
+      {
+        "primitiveId": "8e1f2101cfeaf502e12",
+        "parentComponentPrimitiveId": "8e1f2101cfeaf502",
+        "padNumber": "8",
+        "x": 834.3,
+        "y": 858.7,
+        "rotation": 90,
+        "net": "VCC",
+        "layer": 12,
+        "pad": [
+          "ELLIPSE",
+          59.1,
+          59.1
+        ],
+        "hole": [
+          "ROUND",
+          3.5433999999999997,
+          3.5433999999999997
+        ],
+        "metallization": true
+      },
+      {
+        "primitiveId": "8e1f2101cfeaf502e13",
+        "parentComponentPrimitiveId": "8e1f2101cfeaf502",
+        "padNumber": "7",
+        "x": 934.3,
+        "y": 858.7,
+        "rotation": 90,
+        "net": "DISCH",
+        "layer": 12,
+        "pad": [
+          "ELLIPSE",
+          59.1,
+          59.1
+        ],
+        "hole": [
+          "ROUND",
+          3.5433999999999997,
+          3.5433999999999997
+        ],
+        "metallization": true
+      },
+      {
+        "primitiveId": "8e1f2101cfeaf502e14",
+        "parentComponentPrimitiveId": "8e1f2101cfeaf502",
+        "padNumber": "6",
+        "x": 1034.3,
+        "y": 858.7,
+        "rotation": 90,
+        "net": "TIMING",
+        "layer": 12,
+        "pad": [
+          "ELLIPSE",
+          59.1,
+          59.1
+        ],
+        "hole": [
+          "ROUND",
+          3.5433999999999997,
+          3.5433999999999997
+        ],
+        "metallization": true
+      },
+      {
+        "primitiveId": "8e1f2101cfeaf502e15",
+        "parentComponentPrimitiveId": "8e1f2101cfeaf502",
+        "padNumber": "5",
+        "x": 1134.3,
+        "y": 858.7,
+        "rotation": 90,
+        "net": "CONT",
+        "layer": 12,
+        "pad": [
+          "ELLIPSE",
+          59.1,
+          59.1
+        ],
+        "hole": [
+          "ROUND",
+          3.5433999999999997,
+          3.5433999999999997
+        ],
+        "metallization": true
+      },
+      {
+        "primitiveId": "8e1f2101cfeaf502e8",
+        "parentComponentPrimitiveId": "8e1f2101cfeaf502",
+        "padNumber": "1",
+        "x": 834.3,
+        "y": 558.7,
+        "rotation": 0,
+        "net": "GND",
+        "layer": 12,
+        "pad": [
+          "RECT",
+          59.1,
+          59.1,
+          0
+        ],
+        "hole": [
+          "ROUND",
+          3.5433999999999997,
+          3.5433999999999997
+        ],
+        "metallization": true
+      },
+      {
+        "primitiveId": "8e1f2101cfeaf502e9",
+        "parentComponentPrimitiveId": "8e1f2101cfeaf502",
+        "padNumber": "2",
+        "x": 934.3,
+        "y": 558.7,
+        "rotation": 90,
+        "net": "TIMING",
+        "layer": 12,
+        "pad": [
+          "ELLIPSE",
+          59.1,
+          59.1
+        ],
+        "hole": [
+          "ROUND",
+          3.5433999999999997,
+          3.5433999999999997
+        ],
+        "metallization": true
+      },
+      {
+        "primitiveId": "96e6be2efa97887de10",
+        "parentComponentPrimitiveId": "96e6be2efa97887d",
+        "padNumber": "2",
+        "x": 1397.6,
+        "y": 1102.4,
+        "rotation": 0,
+        "net": "DISCH",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          44.6,
+          54.2,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "96e6be2efa97887de11",
+        "parentComponentPrimitiveId": "96e6be2efa97887d",
+        "padNumber": "1",
+        "x": 1318.9,
+        "y": 1102.4,
+        "rotation": 0,
+        "net": "VCC",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          44.6,
+          54.2,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "a1df1addaae88df9e28",
+        "parentComponentPrimitiveId": "a1df1addaae88df9",
+        "padNumber": "2",
+        "x": 1682.3,
+        "y": 275.6,
+        "rotation": 0,
+        "net": "GND",
+        "layer": 12,
+        "pad": [
+          "ELLIPSE",
+          70.9,
+          70.9
+        ],
+        "hole": [
+          "ROUND",
+          4.7244,
+          4.7244
+        ],
+        "metallization": true
+      },
+      {
+        "primitiveId": "a1df1addaae88df9e29",
+        "parentComponentPrimitiveId": "a1df1addaae88df9",
+        "padNumber": "1",
+        "x": 1782.3,
+        "y": 275.6,
+        "rotation": 0,
+        "net": "OUT",
+        "layer": 12,
+        "pad": [
+          "RECT",
+          70.9,
+          70.9,
+          0
+        ],
+        "hole": [
+          "ROUND",
+          4.7244,
+          4.7244
+        ],
+        "metallization": true
+      },
+      {
+        "primitiveId": "a3bf16272efb326be18",
+        "parentComponentPrimitiveId": "a3bf16272efb326b",
+        "padNumber": "2",
+        "x": 234.2,
+        "y": 1141.7,
+        "rotation": 180,
+        "net": "GND",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          39.4,
+          55.1,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "a3bf16272efb326be19",
+        "parentComponentPrimitiveId": "a3bf16272efb326b",
+        "padNumber": "1",
+        "x": 316.9,
+        "y": 1141.7,
+        "rotation": 180,
+        "net": "LED_PWR_A",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          39.4,
+          55.1,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "b1504aa9cbfb68f3e28",
+        "parentComponentPrimitiveId": "b1504aa9cbfb68f3",
+        "padNumber": "2",
+        "x": 186.2,
+        "y": 275.6,
+        "rotation": 0,
+        "net": "GND",
+        "layer": 12,
+        "pad": [
+          "ELLIPSE",
+          70.9,
+          70.9
+        ],
+        "hole": [
+          "ROUND",
+          4.7244,
+          4.7244
+        ],
+        "metallization": true
+      },
+      {
+        "primitiveId": "b1504aa9cbfb68f3e29",
+        "parentComponentPrimitiveId": "b1504aa9cbfb68f3",
+        "padNumber": "1",
+        "x": 286.2,
+        "y": 275.6,
+        "rotation": 0,
+        "net": "VCC",
+        "layer": 12,
+        "pad": [
+          "RECT",
+          70.9,
+          70.9,
+          0
+        ],
+        "hole": [
+          "ROUND",
+          4.7244,
+          4.7244
+        ],
+        "metallization": true
+      },
+      {
+        "primitiveId": "b53e6a9e1596b33fe15",
+        "parentComponentPrimitiveId": "b53e6a9e1596b33f",
+        "padNumber": "2",
+        "x": 1417.3,
+        "y": 590.6,
+        "rotation": 0,
+        "net": "GND",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          55.5,
+          53.1,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "b53e6a9e1596b33fe16",
+        "parentComponentPrimitiveId": "b53e6a9e1596b33f",
+        "padNumber": "1",
+        "x": 1338.6,
+        "y": 590.6,
+        "rotation": 0,
+        "net": "CONT",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          55.5,
+          53.1,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "ba24f23fcbde868ee10",
+        "parentComponentPrimitiveId": "ba24f23fcbde868e",
+        "padNumber": "2",
+        "x": 1456.7,
+        "y": 866.1,
+        "rotation": 0,
+        "net": "TIMING",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          44.6,
+          54.2,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "ba24f23fcbde868ee11",
+        "parentComponentPrimitiveId": "ba24f23fcbde868e",
+        "padNumber": "1",
+        "x": 1377.9,
+        "y": 866.1,
+        "rotation": 0,
+        "net": "DISCH",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          44.6,
+          54.2,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      }
+    ],
+    "pads": [
+      {
+        "primitiveId": "31a73094f3a53b1ee15",
+        "padNumber": "2",
+        "x": 1417.3,
+        "y": 354.3,
+        "rotation": 0,
+        "net": "GND",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          55.5,
+          53.1,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "31a73094f3a53b1ee16",
+        "padNumber": "1",
+        "x": 1338.6,
+        "y": 354.3,
+        "rotation": 0,
+        "net": "TIMING",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          55.5,
+          53.1,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "b53e6a9e1596b33fe15",
+        "padNumber": "2",
+        "x": 1417.3,
+        "y": 590.6,
+        "rotation": 0,
+        "net": "GND",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          55.5,
+          53.1,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "b53e6a9e1596b33fe16",
+        "padNumber": "1",
+        "x": 1338.6,
+        "y": 590.6,
+        "rotation": 0,
+        "net": "CONT",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          55.5,
+          53.1,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "8c558c3a569c6b79e15",
+        "padNumber": "2",
+        "x": 630,
+        "y": 669.3,
+        "rotation": -90,
+        "net": "GND",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          55.5,
+          53.1,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "8c558c3a569c6b79e16",
+        "padNumber": "1",
+        "x": 630,
+        "y": 748,
+        "rotation": -90,
+        "net": "VCC",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          55.5,
+          53.1,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "0ae0fca9445c8a7de15",
+        "padNumber": "2",
+        "x": 590.5,
+        "y": 275.6,
+        "rotation": 0,
+        "net": "GND",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          55.5,
+          53.1,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "0ae0fca9445c8a7de16",
+        "padNumber": "1",
+        "x": 511.8,
+        "y": 275.6,
+        "rotation": 0,
+        "net": "VCC",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          55.5,
+          53.1,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "0063938b9e7692ede18",
+        "padNumber": "2",
+        "x": 1690.9,
+        "y": 1141.7,
+        "rotation": 180,
+        "net": "OUT",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          39.4,
+          55.1,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "0063938b9e7692ede19",
+        "padNumber": "1",
+        "x": 1773.6,
+        "y": 1141.7,
+        "rotation": 180,
+        "net": "LED_OUT_A",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          39.4,
+          55.1,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "a3bf16272efb326be18",
+        "padNumber": "2",
+        "x": 234.2,
+        "y": 1141.7,
+        "rotation": 180,
+        "net": "GND",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          39.4,
+          55.1,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "a3bf16272efb326be19",
+        "padNumber": "1",
+        "x": 316.9,
+        "y": 1141.7,
+        "rotation": 180,
+        "net": "LED_PWR_A",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          39.4,
+          55.1,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "b1504aa9cbfb68f3e28",
+        "padNumber": "2",
+        "x": 186.2,
+        "y": 275.6,
+        "rotation": 0,
+        "net": "GND",
+        "layer": 12,
+        "pad": [
+          "ELLIPSE",
+          70.9,
+          70.9
+        ],
+        "hole": [
+          "ROUND",
+          47.244
+        ],
+        "metallization": true
+      },
+      {
+        "primitiveId": "b1504aa9cbfb68f3e29",
+        "padNumber": "1",
+        "x": 286.2,
+        "y": 275.6,
+        "rotation": 0,
+        "net": "VCC",
+        "layer": 12,
+        "pad": [
+          "RECT",
+          70.9,
+          70.9,
+          0
+        ],
+        "hole": [
+          "ROUND",
+          47.244
+        ],
+        "metallization": true
+      },
+      {
+        "primitiveId": "a1df1addaae88df9e28",
+        "padNumber": "2",
+        "x": 1682.3,
+        "y": 275.6,
+        "rotation": 0,
+        "net": "GND",
+        "layer": 12,
+        "pad": [
+          "ELLIPSE",
+          70.9,
+          70.9
+        ],
+        "hole": [
+          "ROUND",
+          47.244
+        ],
+        "metallization": true
+      },
+      {
+        "primitiveId": "a1df1addaae88df9e29",
+        "padNumber": "1",
+        "x": 1782.3,
+        "y": 275.6,
+        "rotation": 0,
+        "net": "OUT",
+        "layer": 12,
+        "pad": [
+          "RECT",
+          70.9,
+          70.9,
+          0
+        ],
+        "hole": [
+          "ROUND",
+          47.244
+        ],
+        "metallization": true
+      },
+      {
+        "primitiveId": "96e6be2efa97887de10",
+        "padNumber": "2",
+        "x": 1397.6,
+        "y": 1102.4,
+        "rotation": 0,
+        "net": "DISCH",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          44.6,
+          54.2,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "96e6be2efa97887de11",
+        "padNumber": "1",
+        "x": 1318.9,
+        "y": 1102.4,
+        "rotation": 0,
+        "net": "VCC",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          44.6,
+          54.2,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "ba24f23fcbde868ee10",
+        "padNumber": "2",
+        "x": 1456.7,
+        "y": 866.1,
+        "rotation": 0,
+        "net": "TIMING",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          44.6,
+          54.2,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "ba24f23fcbde868ee11",
+        "padNumber": "1",
+        "x": 1377.9,
+        "y": 866.1,
+        "rotation": 0,
+        "net": "DISCH",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          44.6,
+          54.2,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "125ad0ee8c0302a5e10",
+        "padNumber": "2",
+        "x": 1771.7,
+        "y": 905.5,
+        "rotation": 0,
+        "net": "LED_OUT_A",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          44.6,
+          54.2,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "125ad0ee8c0302a5e11",
+        "padNumber": "1",
+        "x": 1692.9,
+        "y": 905.5,
+        "rotation": 0,
+        "net": "VCC",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          44.6,
+          54.2,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "254cb3aad1b8e068e10",
+        "padNumber": "2",
+        "x": 315,
+        "y": 905.5,
+        "rotation": 0,
+        "net": "LED_PWR_A",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          44.6,
+          54.2,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "254cb3aad1b8e068e11",
+        "padNumber": "1",
+        "x": 236.2,
+        "y": 905.5,
+        "rotation": 0,
+        "net": "VCC",
+        "layer": 1,
+        "pad": [
+          "RECT",
+          44.6,
+          54.2,
+          0
+        ],
+        "hole": null,
+        "metallization": true
+      },
+      {
+        "primitiveId": "8e1f2101cfeaf502e8",
+        "padNumber": "1",
+        "x": 834.3,
+        "y": 558.7,
+        "rotation": 0,
+        "net": "GND",
+        "layer": 12,
+        "pad": [
+          "RECT",
+          59.1,
+          59.1,
+          0
+        ],
+        "hole": [
+          "ROUND",
+          35.434
+        ],
+        "metallization": true
+      },
+      {
+        "primitiveId": "8e1f2101cfeaf502e9",
+        "padNumber": "2",
+        "x": 934.3,
+        "y": 558.7,
+        "rotation": 90,
+        "net": "TIMING",
+        "layer": 12,
+        "pad": [
+          "ELLIPSE",
+          59.1,
+          59.1
+        ],
+        "hole": [
+          "ROUND",
+          35.434
+        ],
+        "metallization": true
+      },
+      {
+        "primitiveId": "8e1f2101cfeaf502e10",
+        "padNumber": "3",
+        "x": 1034.3,
+        "y": 558.7,
+        "rotation": 90,
+        "net": "OUT",
+        "layer": 12,
+        "pad": [
+          "ELLIPSE",
+          59.1,
+          59.1
+        ],
+        "hole": [
+          "ROUND",
+          35.434
+        ],
+        "metallization": true
+      },
+      {
+        "primitiveId": "8e1f2101cfeaf502e11",
+        "padNumber": "4",
+        "x": 1134.3,
+        "y": 558.7,
+        "rotation": 90,
+        "net": "VCC",
+        "layer": 12,
+        "pad": [
+          "ELLIPSE",
+          59.1,
+          59.1
+        ],
+        "hole": [
+          "ROUND",
+          35.434
+        ],
+        "metallization": true
+      },
+      {
+        "primitiveId": "8e1f2101cfeaf502e12",
+        "padNumber": "8",
+        "x": 834.3,
+        "y": 858.7,
+        "rotation": 90,
+        "net": "VCC",
+        "layer": 12,
+        "pad": [
+          "ELLIPSE",
+          59.1,
+          59.1
+        ],
+        "hole": [
+          "ROUND",
+          35.434
+        ],
+        "metallization": true
+      },
+      {
+        "primitiveId": "8e1f2101cfeaf502e13",
+        "padNumber": "7",
+        "x": 934.3,
+        "y": 858.7,
+        "rotation": 90,
+        "net": "DISCH",
+        "layer": 12,
+        "pad": [
+          "ELLIPSE",
+          59.1,
+          59.1
+        ],
+        "hole": [
+          "ROUND",
+          35.434
+        ],
+        "metallization": true
+      },
+      {
+        "primitiveId": "8e1f2101cfeaf502e14",
+        "padNumber": "6",
+        "x": 1034.3,
+        "y": 858.7,
+        "rotation": 90,
+        "net": "TIMING",
+        "layer": 12,
+        "pad": [
+          "ELLIPSE",
+          59.1,
+          59.1
+        ],
+        "hole": [
+          "ROUND",
+          35.434
+        ],
+        "metallization": true
+      },
+      {
+        "primitiveId": "8e1f2101cfeaf502e15",
+        "padNumber": "5",
+        "x": 1134.3,
+        "y": 858.7,
+        "rotation": 90,
+        "net": "CONT",
+        "layer": 12,
+        "pad": [
+          "ELLIPSE",
+          59.1,
+          59.1
+        ],
+        "hole": [
+          "ROUND",
+          35.434
+        ],
+        "metallization": true
+      }
+    ],
+    "attributes": [
+      {
+        "primitiveId": "31a73094f3a53b1ee20",
+        "parentPrimitiveId": "31a73094f3a53b1e",
+        "key": "Designator",
+        "value": "C1",
+        "x": 1377.9528,
+        "y": 456.6929,
+        "rotation": 0,
+        "layer": 3,
+        "fontSize": 28,
+        "keyVisible": false,
+        "valueVisible": true
+      },
+      {
+        "primitiveId": "b53e6a9e1596b33fe20",
+        "parentPrimitiveId": "b53e6a9e1596b33f",
+        "key": "Designator",
+        "value": "C2",
+        "x": 1377.9528,
+        "y": 692.9134,
+        "rotation": 0,
+        "layer": 3,
+        "fontSize": 28,
+        "keyVisible": false,
+        "valueVisible": true
+      },
+      {
+        "primitiveId": "8c558c3a569c6b79e20",
+        "parentPrimitiveId": "8c558c3a569c6b79",
+        "key": "Designator",
+        "value": "C3",
+        "x": 629.9213,
+        "y": 811.0236,
+        "rotation": 0,
+        "layer": 3,
+        "fontSize": 28,
+        "keyVisible": false,
+        "valueVisible": true
+      },
+      {
+        "primitiveId": "0ae0fca9445c8a7de20",
+        "parentPrimitiveId": "0ae0fca9445c8a7d",
+        "key": "Designator",
+        "value": "C4",
+        "x": 551.1811,
+        "y": 377.9528,
+        "rotation": 0,
+        "layer": 3,
+        "fontSize": 28,
+        "keyVisible": false,
+        "valueVisible": true
+      },
+      {
+        "primitiveId": "0063938b9e7692ede24",
+        "parentPrimitiveId": "0063938b9e7692ed",
+        "key": "Designator",
+        "value": "D1",
+        "x": 1732.2835,
+        "y": 1244.0945,
+        "rotation": 0,
+        "layer": 3,
+        "fontSize": 28,
+        "keyVisible": false,
+        "valueVisible": true
+      },
+      {
+        "primitiveId": "a3bf16272efb326be24",
+        "parentPrimitiveId": "a3bf16272efb326b",
+        "key": "Designator",
+        "value": "D2",
+        "x": 275.5906,
+        "y": 1244.0945,
+        "rotation": 0,
+        "layer": 3,
+        "fontSize": 28,
+        "keyVisible": false,
+        "valueVisible": true
+      },
+      {
+        "primitiveId": "b1504aa9cbfb68f3e31",
+        "parentPrimitiveId": "b1504aa9cbfb68f3",
+        "key": "Designator",
+        "value": "J1",
+        "x": 236.2205,
+        "y": 492.126,
+        "rotation": 0,
+        "layer": 3,
+        "fontSize": 28,
+        "keyVisible": false,
+        "valueVisible": true
+      },
+      {
+        "primitiveId": "a1df1addaae88df9e31",
+        "parentPrimitiveId": "a1df1addaae88df9",
+        "key": "Designator",
+        "value": "J2",
+        "x": 1732.2835,
+        "y": 492.126,
+        "rotation": 0,
+        "layer": 3,
+        "fontSize": 28,
+        "keyVisible": false,
+        "valueVisible": true
+      },
+      {
+        "primitiveId": "96e6be2efa97887de2",
+        "parentPrimitiveId": "96e6be2efa97887d",
+        "key": "Designator",
+        "value": "R1",
+        "x": 1358.2677,
+        "y": 1204.7244,
+        "rotation": 0,
+        "layer": 3,
+        "fontSize": 28,
+        "keyVisible": false,
+        "valueVisible": true
+      },
+      {
+        "primitiveId": "ba24f23fcbde868ee2",
+        "parentPrimitiveId": "ba24f23fcbde868e",
+        "key": "Designator",
+        "value": "R2",
+        "x": 1417.3228,
+        "y": 968.5039,
+        "rotation": 0,
+        "layer": 3,
+        "fontSize": 28,
+        "keyVisible": false,
+        "valueVisible": true
+      },
+      {
+        "primitiveId": "125ad0ee8c0302a5e2",
+        "parentPrimitiveId": "125ad0ee8c0302a5",
+        "key": "Designator",
+        "value": "R3",
+        "x": 1732.2835,
+        "y": 1007.874,
+        "rotation": 0,
+        "layer": 3,
+        "fontSize": 28,
+        "keyVisible": false,
+        "valueVisible": true
+      },
+      {
+        "primitiveId": "254cb3aad1b8e068e2",
+        "parentPrimitiveId": "254cb3aad1b8e068",
+        "key": "Designator",
+        "value": "R4",
+        "x": 275.5906,
+        "y": 1007.874,
+        "rotation": 0,
+        "layer": 3,
+        "fontSize": 28,
+        "keyVisible": false,
+        "valueVisible": true
+      },
+      {
+        "primitiveId": "8e1f2101cfeaf502e39",
+        "parentPrimitiveId": "8e1f2101cfeaf502",
+        "key": "Designator",
+        "value": "U1",
+        "x": 984.252,
+        "y": 944.8819000000001,
+        "rotation": 0,
+        "layer": 3,
+        "fontSize": 28,
+        "keyVisible": false,
+        "valueVisible": true
+      }
+    ]
+  },
+  "expectedNets": {
+    "GND": [
+      [
+        "U1",
+        "1"
+      ],
+      [
+        "J1",
+        "2"
+      ],
+      [
+        "J2",
+        "2"
+      ],
+      [
+        "C1",
+        "2"
+      ],
+      [
+        "C2",
+        "2"
+      ],
+      [
+        "C3",
+        "2"
+      ],
+      [
+        "C4",
+        "2"
+      ],
+      [
+        "D2",
+        "2"
+      ]
+    ],
+    "TIMING": [
+      [
+        "U1",
+        "2"
+      ],
+      [
+        "U1",
+        "6"
+      ],
+      [
+        "R2",
+        "2"
+      ],
+      [
+        "C1",
+        "1"
+      ]
+    ],
+    "OUT": [
+      [
+        "U1",
+        "3"
+      ],
+      [
+        "J2",
+        "1"
+      ],
+      [
+        "D1",
+        "2"
+      ]
+    ],
+    "VCC": [
+      [
+        "U1",
+        "4"
+      ],
+      [
+        "U1",
+        "8"
+      ],
+      [
+        "J1",
+        "1"
+      ],
+      [
+        "R1",
+        "1"
+      ],
+      [
+        "R3",
+        "1"
+      ],
+      [
+        "R4",
+        "1"
+      ],
+      [
+        "C3",
+        "1"
+      ],
+      [
+        "C4",
+        "1"
+      ]
+    ],
+    "CONT": [
+      [
+        "U1",
+        "5"
+      ],
+      [
+        "C2",
+        "1"
+      ]
+    ],
+    "DISCH": [
+      [
+        "U1",
+        "7"
+      ],
+      [
+        "R1",
+        "2"
+      ],
+      [
+        "R2",
+        "1"
+      ]
+    ],
+    "LED_OUT_A": [
+      [
+        "R3",
+        "2"
+      ],
+      [
+        "D1",
+        "1"
+      ]
+    ],
+    "LED_PWR_A": [
+      [
+        "R4",
+        "2"
+      ],
+      [
+        "D2",
+        "1"
+      ]
+    ]
+  },
+  "constraints": {
+    "widthMm": 50,
+    "heightMm": 35,
+    "clearanceMm": 0.254,
+    "traceWidthMm": 0.254,
+    "copperEdgeMm": 0.5
+  }
+}

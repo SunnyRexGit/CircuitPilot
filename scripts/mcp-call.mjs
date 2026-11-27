@@ -17,13 +17,18 @@ try {
     new StdioClientTransport({
       command: process.execPath,
       args: [fileURLToPath(new URL("../dist/mcp/main.js", import.meta.url))],
+      env: process.env,
       stderr: "pipe",
     }),
   );
   const tools = await client.listTools();
   if (!tools.tools.some((t) => t.name === tool))
     throw new Error(`Unknown MCP tool: ${tool}`);
-  report.reply = await client.callTool({ name: tool, arguments: args });
+  report.reply = await client.callTool(
+    { name: tool, arguments: args },
+    undefined,
+    { timeout: tool === "run_design_checks" ? 125000 : 60000 },
+  );
   if (report.reply.isError) process.exitCode = 2;
   const text = JSON.stringify(
     report.reply.structuredContent ?? report.reply.content,

@@ -1,0 +1,286 @@
+{
+  "schemaVersion": "1.0",
+  "title": "NE555 有源脉冲发生器",
+  "verifiedOn": "2026-11-27",
+  "connectorVersion": "0.3.3",
+  "editorVersion": "4.1.78",
+  "status": "live-verified",
+  "hardwareVerified": false,
+  "publicationScope": "Derived evidence and geometry projection for this example only. Fields retained unchanged; project/document IDs, library metadata, local paths and unrelated Boards omitted. Full local journals and multi-board project are not published.",
+  "counts": {
+    "components": 13,
+    "pads": 32,
+    "nets": 8,
+    "tracks": 78,
+    "vias": 3
+  },
+  "calculation": {
+    "model": "Ideal NE555 astable RC charging between VCC/3 and 2VCC/3; not SPICE or hardware measurement",
+    "source": "https://www.ti.com/lit/ds/symlink/ne555.pdf",
+    "raOhm": 10000,
+    "rbOhm": 68000,
+    "cFarad": 1e-08,
+    "highSeconds": 0.0005406548008367574,
+    "lowSeconds": 0.0004713400827807628,
+    "frequencyHz": 988.147288280112,
+    "duty": 0.5342465753424658,
+    "frequencyMinHz": 931.7749064404638,
+    "frequencyMaxHz": 1050.6616568634897,
+    "toleranceCoverage": "Only 1% resistors and 5% timing capacitor; excludes IC threshold errors, temperature, source and load effects",
+    "hardwareVerified": false
+  },
+  "schematicGraph": {
+    "passed": true,
+    "expected": [
+      {
+        "name": "CONT",
+        "pins": [
+          "[\"C2\",\"1\"]",
+          "[\"U1\",\"5\"]"
+        ]
+      },
+      {
+        "name": "DISCH",
+        "pins": [
+          "[\"R1\",\"2\"]",
+          "[\"R2\",\"1\"]",
+          "[\"U1\",\"7\"]"
+        ]
+      },
+      {
+        "name": "GND",
+        "pins": [
+          "[\"C1\",\"2\"]",
+          "[\"C2\",\"2\"]",
+          "[\"C3\",\"2\"]",
+          "[\"C4\",\"2\"]",
+          "[\"D2\",\"2\"]",
+          "[\"J1\",\"2\"]",
+          "[\"J2\",\"2\"]",
+          "[\"U1\",\"1\"]"
+        ]
+      },
+      {
+        "name": "LED_OUT_A",
+        "pins": [
+          "[\"D1\",\"1\"]",
+          "[\"R3\",\"2\"]"
+        ]
+      },
+      {
+        "name": "LED_PWR_A",
+        "pins": [
+          "[\"D2\",\"1\"]",
+          "[\"R4\",\"2\"]"
+        ]
+      },
+      {
+        "name": "OUT",
+        "pins": [
+          "[\"D1\",\"2\"]",
+          "[\"J2\",\"1\"]",
+          "[\"U1\",\"3\"]"
+        ]
+      },
+      {
+        "name": "TIMING",
+        "pins": [
+          "[\"C1\",\"1\"]",
+          "[\"R2\",\"2\"]",
+          "[\"U1\",\"2\"]",
+          "[\"U1\",\"6\"]"
+        ]
+      },
+      {
+        "name": "VCC",
+        "pins": [
+          "[\"C3\",\"1\"]",
+          "[\"C4\",\"1\"]",
+          "[\"J1\",\"1\"]",
+          "[\"R1\",\"1\"]",
+          "[\"R3\",\"1\"]",
+          "[\"R4\",\"1\"]",
+          "[\"U1\",\"4\"]",
+          "[\"U1\",\"8\"]"
+        ]
+      }
+    ],
+    "actual": [
+      {
+        "name": "CONT",
+        "pins": [
+          "[\"C2\",\"1\"]",
+          "[\"U1\",\"5\"]"
+        ]
+      },
+      {
+        "name": "DISCH",
+        "pins": [
+          "[\"R1\",\"2\"]",
+          "[\"R2\",\"1\"]",
+          "[\"U1\",\"7\"]"
+        ]
+      },
+      {
+        "name": "GND",
+        "pins": [
+          "[\"C1\",\"2\"]",
+          "[\"C2\",\"2\"]",
+          "[\"C3\",\"2\"]",
+          "[\"C4\",\"2\"]",
+          "[\"D2\",\"2\"]",
+          "[\"J1\",\"2\"]",
+          "[\"J2\",\"2\"]",
+          "[\"U1\",\"1\"]"
+        ]
+      },
+      {
+        "name": "LED_OUT_A",
+        "pins": [
+          "[\"D1\",\"1\"]",
+          "[\"R3\",\"2\"]"
+        ]
+      },
+      {
+        "name": "LED_PWR_A",
+        "pins": [
+          "[\"D2\",\"1\"]",
+          "[\"R4\",\"2\"]"
+        ]
+      },
+      {
+        "name": "OUT",
+        "pins": [
+          "[\"D1\",\"2\"]",
+          "[\"J2\",\"1\"]",
+          "[\"U1\",\"3\"]"
+        ]
+      },
+      {
+        "name": "TIMING",
+        "pins": [
+          "[\"C1\",\"1\"]",
+          "[\"R2\",\"2\"]",
+          "[\"U1\",\"2\"]",
+          "[\"U1\",\"6\"]"
+        ]
+      },
+      {
+        "name": "VCC",
+        "pins": [
+          "[\"C3\",\"1\"]",
+          "[\"C4\",\"1\"]",
+          "[\"J1\",\"1\"]",
+          "[\"R1\",\"1\"]",
+          "[\"R3\",\"1\"]",
+          "[\"R4\",\"1\"]",
+          "[\"U1\",\"4\"]",
+          "[\"U1\",\"8\"]"
+        ]
+      }
+    ],
+    "expectedRefs": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "D1",
+      "D2",
+      "J1",
+      "J2",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "U1"
+    ],
+    "actualRefs": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "D1",
+      "D2",
+      "J1",
+      "J2",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "U1"
+    ],
+    "coverage": "Complete exported physical pin graph and component inventory. Electrical ratings and PCB copper require separate verification."
+  },
+  "schematicNativeDrc": {
+    "domain": "schematic",
+    "passed": true,
+    "errors": [],
+    "coverage": "native current-document DRC; not hardware validation"
+  },
+  "schematicPersistence": {
+    "saved": true,
+    "reloaded": true,
+    "readbackMatched": true,
+    "coverage": "SCH: components, raw Protel2 netlist and wires. PCB: components, component pads, native nets, copper layer count, lines including outline, arcs, polylines, vias and attributes. Other primitive types, native rule configuration and visual appearance require separate readback."
+  },
+  "nativePcbDrc": {
+    "domain": "pcb",
+    "passed": true,
+    "errors": [],
+    "coverage": "native current-document DRC; not hardware validation"
+  },
+  "pcbPersistence": {
+    "saved": true,
+    "reloaded": true,
+    "readbackMatched": true,
+    "coverage": "SCH: components, raw Protel2 netlist and wires. PCB: components, component pads, native nets, copper layer count, lines including outline, arcs, polylines, vias and attributes. Other primitive types, native rule configuration and visual appearance require separate readback."
+  },
+  "independentPcb": {
+    "passed": true,
+    "issues": [],
+    "connectedNets": {
+      "GND": true,
+      "TIMING": true,
+      "OUT": true,
+      "VCC": true,
+      "CONT": true,
+      "DISCH": true,
+      "LED_OUT_A": true,
+      "LED_PWR_A": true
+    },
+    "componentCount": 13,
+    "padCount": 32,
+    "trackCount": 78,
+    "viaCount": 3,
+    "constraints": {
+      "widthMm": 50,
+      "heightMm": 35,
+      "clearanceMm": 0.254,
+      "traceWidthMm": 0.254,
+      "copperEdgeMm": 0.5
+    },
+    "coverage": "Rectangular outline; straight two-layer tracks; observed plated vias with hole/annular checks; minimum trace width; exact circular pad/track clearance, other pad/via checks use conservative boxes; actual conductive graph. No pours, curved copper, standalone copper, drill-to-drill or 3D body verification; native DRC required separately."
+  },
+  "sourceSha256": {
+    "local-run.json": "4a97e787d4f748dd76c99ce47577c98ed110a4d563b1aafed059e6581121af61",
+    "local-final-pcb.json": "d3f446a44b2b3ba9b41a79f469117f5e80ccc9792e9d71ea1aa09f9919c9e692"
+  },
+  "nativeRoutingResult": {
+    "success": true,
+    "totalNetsCount": 8,
+    "successNetsCount": 8,
+    "failedNets": [],
+    "duration": 3221
+  },
+  "decouplingPadDistancesMm": {
+    "supplyPadDistanceMm": 5.9020429494201405,
+    "returnPadDistanceMm": 5.900833295899824,
+    "distanceLimitMm": 6.5
+  },
+  "recoveryNotes": [
+    "Initial placement/property update failed; actual inventory was read and the same generated Board was resumed.",
+    "A final pin was initially absent from immediate readback; subsequent fresh complete graphs matched without redrawing.",
+    "Circular pad clearance was re-evaluated using the observed circle; real violations still fail regression tests.",
+    "C3 placement was improved. A failed first persistence checkpoint was preserved; after native short-segment cleanup one long track endpoint was corrected by 0.01mil from an independently checked candidate. Final native DRC, geometry and a new save/reload checkpoint passed."
+  ]
+}

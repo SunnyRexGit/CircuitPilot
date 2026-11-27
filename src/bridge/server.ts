@@ -288,7 +288,10 @@ export class BridgeServer {
         "Request id already pending",
       );
     if (writing) this.persist({ key, hash }); // durable intent BEFORE any execution
-    request.expiresAt = Date.now() + (this.options.timeoutMs ?? 30000);
+    const deadlineMs = request.operation === 'auto_route_pcb' ? 910000 : request.operation === "run_design_checks"
+      ? 115000
+      : (this.options.timeoutMs ?? 30000);
+    request.expiresAt = Date.now() + deadlineMs;
     const promise = new Promise<Reply>((resolve) => {
       const timer = setTimeout(() => {
         this.pending.delete(request.id);
@@ -301,7 +304,7 @@ export class BridgeServer {
               "EDA deadline exceeded; operation may still execute. Reconcile actual state.",
           },
         });
-      }, this.options.timeoutMs ?? 30000);
+      }, deadlineMs);
       this.pending.set(request.id, { resolve, timer });
       this.connector!.send(JSON.stringify(request), (error) => {
         if (error) {
@@ -357,6 +360,7 @@ export class BridgeServer {
               dsn: ".dsn",
               bom: ".csv",
               netlist: ".net",
+              canvas: ".png",
             } as Record<string, string>
           )[artifact.kind];
           const dir = resolve(dirname(this.options.journal), "exports");

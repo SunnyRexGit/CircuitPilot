@@ -1,0 +1,137 @@
+{
+  "schemaVersion": "1.0",
+  "title": "RC 低通滤波板",
+  "verifiedOn": "2026-11-27",
+  "connectorVersion": "0.3.2",
+  "editorVersion": "4.1.78",
+  "status": "live-verified",
+  "hardwareVerified": false,
+  "publicationScope": "Derived evidence and geometry projection for this example only. Fields retained unchanged; project/document IDs, library metadata, local paths and unrelated Boards omitted. Full local journals and multi-board project are not published.",
+  "counts": {
+    "components": 4,
+    "pads": 8,
+    "nets": 3,
+    "tracks": 22,
+    "vias": 0
+  },
+  "calculation": {
+    "cutoffHz": 1591.5494309189535,
+    "cutoffMinHz": 1500.7538245346095,
+    "cutoffMaxHz": 1692.237566102024,
+    "targetHz": 1600
+  },
+  "schematicGraph": {
+    "passed": true,
+    "expected": [
+      {
+        "name": "FILTERED",
+        "pins": [
+          "[\"C1\",\"1\"]",
+          "[\"J2\",\"1\"]",
+          "[\"R1\",\"2\"]"
+        ]
+      },
+      {
+        "name": "GND",
+        "pins": [
+          "[\"C1\",\"2\"]",
+          "[\"J1\",\"2\"]",
+          "[\"J2\",\"2\"]"
+        ]
+      },
+      {
+        "name": "VIN",
+        "pins": [
+          "[\"J1\",\"1\"]",
+          "[\"R1\",\"1\"]"
+        ]
+      }
+    ],
+    "actual": [
+      {
+        "name": "FILTERED",
+        "pins": [
+          "[\"C1\",\"1\"]",
+          "[\"J2\",\"1\"]",
+          "[\"R1\",\"2\"]"
+        ]
+      },
+      {
+        "name": "GND",
+        "pins": [
+          "[\"C1\",\"2\"]",
+          "[\"J1\",\"2\"]",
+          "[\"J2\",\"2\"]"
+        ]
+      },
+      {
+        "name": "VIN",
+        "pins": [
+          "[\"J1\",\"1\"]",
+          "[\"R1\",\"1\"]"
+        ]
+      }
+    ],
+    "expectedRefs": [
+      "C1",
+      "J1",
+      "J2",
+      "R1"
+    ],
+    "actualRefs": [
+      "C1",
+      "J1",
+      "J2",
+      "R1"
+    ],
+    "coverage": "Complete exported physical pin graph and component inventory. Electrical ratings and PCB copper require separate verification."
+  },
+  "schematicNativeDrc": {
+    "domain": "schematic",
+    "passed": true,
+    "errors": [],
+    "coverage": "native current-document DRC; not hardware validation"
+  },
+  "schematicPersistence": {
+    "saved": true,
+    "reloaded": true,
+    "readbackMatched": true,
+    "coverage": "SCH: components, raw Protel2 netlist and wires. PCB: components, component pads, native nets, copper layer count, lines including outline, arcs, polylines, vias and attributes. Other primitive types, native rule configuration and visual appearance require separate readback."
+  },
+  "nativePcbDrc": {
+    "domain": "pcb",
+    "passed": true,
+    "errors": [],
+    "coverage": "native current-document DRC; not hardware validation"
+  },
+  "pcbPersistence": {
+    "saved": true,
+    "reloaded": true,
+    "readbackMatched": true,
+    "coverage": "SCH: components, raw Protel2 netlist and wires. PCB: components, component pads, native nets, copper layer count, lines including outline, arcs, polylines, vias and attributes. Other primitive types, native rule configuration and visual appearance require separate readback."
+  },
+  "independentPcb": {
+    "passed": true,
+    "issues": [],
+    "connectedNets": {
+      "VIN": true,
+      "FILTERED": true,
+      "GND": true
+    },
+    "componentCount": 4,
+    "padCount": 8,
+    "trackCount": 22,
+    "constraints": {
+      "widthMm": 30,
+      "heightMm": 20,
+      "clearanceMm": 0.254,
+      "traceWidthMm": 0.3,
+      "copperEdgeMm": 0.5
+    },
+    "coverage": "Rectangular outline; straight tracks; conservatively enclosed component pads; pad connections require centerline entry into a conservative inner pad circle, track junctions use actual centerlines. No arbitrary pours, curved routing, vias, standalone copper or 3D body collision verification; native DRC required separately."
+  },
+  "sourceSha256": {
+    "local-run.json": "b030c7d3cb4826bc8493395392d5e0a77cd3e012fc1bf20fd59203272107ff13",
+    "local-final-pcb.json": "94444e386daa9274930c9a4cff93a9d9553c30ef28fb4c71114038edeebbd76d"
+  }
+}

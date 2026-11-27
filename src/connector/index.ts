@@ -21,7 +21,7 @@ const gate = new ExecutionGate({
 function notify(message: string) {
   try {
     const dialog = eda.sys_Dialog ?? eda.sys_MessageBox;
-    dialog.showInformationMessage(message, "CircuitPilot 0.1.11");
+    dialog.showInformationMessage(message, "CircuitPilot 0.3.3");
   } catch {
     console.error("CircuitPilot:", message);
   }
@@ -217,7 +217,7 @@ export function showStatus() {
     const configured = typeof token === "string" && token.length >= 32;
     const healthy = connected && running && Date.now() - lastHeartbeat <= 25000;
     notify(
-      `版本：0.1.11\nToken：${configured ? "已配置（不显示内容）" : "未配置"}\n连接：${healthy ? "已连接" : running ? "等待连接/心跳" : "未连接"}\n地址：127.0.0.1:48123\n未结束原生调用：${gate.pending.length}${lastError ? `\n最近错误：${lastError}` : ""}`,
+      `版本：0.3.3\nToken：${configured ? "已配置（不显示内容）" : "未配置"}\n连接：${healthy ? "已连接" : running ? "等待连接/心跳" : "未连接"}\n地址：127.0.0.1:48123\n未结束原生调用：${gate.pending.length}${lastError ? `\n最近错误：${lastError}` : ""}`,
     );
   } catch (error) {
     reportError(error);

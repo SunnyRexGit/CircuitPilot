@@ -3,7 +3,7 @@
   "uuid": "5ab32bc85c144d36b103f481c7ca4b57",
   "displayName": "CircuitPilot Connector",
   "description": "Typed local circuit automation; no arbitrary code execution",
-  "version": "0.1.11",
+  "version": "0.3.3",
   "publisher": "CircuitPilot Contributors",
   "license": "MIT",
   "engines": {
@@ -104,7 +104,11 @@
     "url": ""
   },
   "categories": "Other",
-  "keywords": ["CircuitPilot", "MCP", "Circuit"],
+  "keywords": [
+    "CircuitPilot",
+    "MCP",
+    "Circuit"
+  ],
   "images": {
     "logo": "./images/logo.png"
   },

@@ -27,6 +27,17 @@ function request(
 ) {
   return validateRequest({ id: randomUUID(), operation, params, ...extra });
 }
+
+test("large native DRC gets a longer deadline than ordinary reads", async () => {
+  const seen: number[] = [];
+  const gate = new ExecutionGate({
+    set: (_id, ms) => { seen.push(ms); return true; },
+    clear: () => {},
+  });
+  await gate.run(request("run_design_checks", { domain: "pcb" }), async () => true, () => "drc");
+  await gate.run(request("get_project_info"), async () => true, () => "info");
+  assert.deepEqual(seen, [110000, 20000]);
+});
 test("timed-out native read reports exact stage, allows reconciliation reads and blocks writes until settlement", async () => {
   const gate = fixture();
   let settle!: (value: unknown) => void;

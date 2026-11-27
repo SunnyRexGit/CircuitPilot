@@ -27,6 +27,7 @@ const pin = z.object({ componentId: id, pinNumber: id }).strict();
 export const operations = {
   set_schematic_sheet_size: z.object({...write, size: z.enum(['A0','A1','A2','A3','A4'])}).strict(),
   get_project_info: z.object({}).strict(),
+  create_board: z.object({...write, expectedProjectUuid:id}).strict(),
   open_project_document: z
     .object({ ...write, expectedProjectUuid: id, targetDocumentUuid: id })
     .strict(),
@@ -86,15 +87,25 @@ export const operations = {
       net: id,
     })
     .strict(),
+  connect_pin_to_net: z.object({...write,...component,pinNumber:id,expectedPinName:id,net:id,end:point}).strict(),
   inspect_nets: z
     .object({
       format: z
-        .enum(["JLCEDA", "EasyEDA", "PADS", "Protel2"])
+        .enum(["Protel2"])
         .default("Protel2"),
     })
     .strict(),
   list_schematic_nets: z.object({}).strict(),
   list_schematic_wires: z.object({}).strict(),
+  delete_schematic_wire: z
+    .object({
+      ...write,
+      primitiveId: id,
+      confirmPrimitiveId: id,
+      expectedNet: z.string().max(200),
+      expectedLine: z.array(coordinate).min(4).max(200),
+    })
+    .strict(),
   modify_schematic_wire: z
     .object({
       ...write,
@@ -124,6 +135,8 @@ export const operations = {
     })
     .strict(),
   get_pcb_info: z.object({}).strict(),
+  sync_pcb_netlist: z.object({...write,schematicPageUuid:id,expectedProjectUuid:id}).strict(),
+  add_pcb_component: z.object({...write,device:identity,designator:z.string().regex(/^[A-Za-z][A-Za-z0-9_]*$/),uniqueId:id,padNets:z.record(id,id)}).strict(),
   get_pcb_rules: z.object({}).strict(),
   tighten_pcb_clearance: z
     .object({ ...write, minimumMm: z.number().min(0.1).max(2) })
@@ -187,6 +200,7 @@ export const operations = {
       diameter: z.number().positive(),
     })
     .strict(),
+  auto_route_pcb: z.object({...write,expectedComponentCount:z.number().int().min(1).max(100),expectedNets:z.array(id).min(1).max(100)}).strict(),
   create_net_label: z.object({ ...write, net: id, ...point.shape }).strict(),
   run_design_checks: z
     .object({ domain: z.enum(["schematic", "pcb"]) })
@@ -194,17 +208,22 @@ export const operations = {
   save_project: z.object(write).strict(),
   reload_and_verify: z.object(write).strict(),
   import_schematic_to_pcb: z
-    .object({ ...write, schematicUuid: id.optional() })
+    .object({ ...write, schematicUuid: id.optional(), force:z.boolean().default(false) })
     .strict(),
   export_artifact: z
     .object({
       ...write,
-      kind: z.enum(["project", "gerber", "dsn", "bom", "netlist"]),
+      kind: z.enum(["project", "gerber", "dsn", "bom", "netlist", "canvas"]),
     })
     .strict(),
 } as const;
 export type Operation = keyof typeof operations;
 export const writes = new Set<Operation>([
+  'connect_pin_to_net',
+  'auto_route_pcb',
+  'create_board',
+  'add_pcb_component',
+  'sync_pcb_netlist',
   'set_schematic_sheet_size',
   "open_project_document",
   "tighten_pcb_clearance",
@@ -216,6 +235,7 @@ export const writes = new Set<Operation>([
   "set_component_pin_nc",
   "move_component",
   "delete_component",
+  "delete_schematic_wire",
   "connect_pins",
   "place_footprint",
   "create_track",

@@ -25,7 +25,7 @@ export class BridgeClient {
           "content-type": "application/json",
         },
         body: JSON.stringify({ id: randomUUID(), operation, params }),
-        signal: AbortSignal.timeout(35000),
+        signal: AbortSignal.timeout(operation === 'auto_route_pcb' ? 920000 : operation === "run_design_checks" ? 120000 : 35000),
       });
     } catch (e) {
       throw new PilotError(

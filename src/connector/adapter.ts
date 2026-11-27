@@ -6,6 +6,7 @@ import {
   type Request,
 } from "../shared/protocol.js";
 import { encodeArtifact } from "./export.js";
+import {parseProtel2} from '../shared/netlist.js';
 
 /** Only these documented primitive getters may be serialized. No caller-supplied member names. */
 const getters = [
@@ -73,6 +74,16 @@ export function snapshot(
   }
   return result;
 }
+
+/** EDA saves PCB coordinates to four decimal mil places. Ignore only that
+ * serialization noise; identity, topology and all nonnumeric data stay exact. */
+export function persistenceFingerprint(value: unknown): string {
+  return JSON.stringify(value, (_key, item) =>
+    typeof item === "number" && Number.isFinite(item)
+      ? Number(item.toFixed(4))
+      : item,
+  );
+}
 export class EdaAdapter {
   constructor(
     private api: typeof eda,
@@ -119,7 +130,11 @@ export class EdaAdapter {
           String(x.primitiveId).localeCompare(String(y.primitiveId)),
         ),
       pads: await this.pcbPads(),
-      nets: await a.pcb_Net.getAllNets(),
+      // EasyEDA may reorder nets and slightly change its derived length on
+      // reopen. Copper geometry is compared separately in tracks and vias.
+      nets: (await a.pcb_Net.getAllNets())
+        .map(({ length: _derivedLength, ...net }) => net)
+        .sort((x, y) => String(x.net).localeCompare(String(y.net))),
       copperLayers: await a.pcb_Layer.getTheNumberOfCopperLayers(),
       tracks: (await a.pcb_PrimitiveLine.getAll())
         .map(snapshot)
@@ -142,7 +157,14 @@ export class EdaAdapter {
           String(x.primitiveId).localeCompare(String(y.primitiveId)),
         ),
       attributes: (await a.pcb_PrimitiveAttribute.getAll())
-        .map(snapshot)
+        .map((attribute) => {
+          const value = snapshot(attribute);
+          // Native import gives hidden metadata the parent position in memory,
+          // then serializes it as (0, 0). It has no visible PCB geometry.
+          if (value.keyVisible === false && value.valueVisible === false)
+            return { ...value, x: 0, y: 0 };
+          return value;
+        })
         .sort((x, y) =>
           String(x.primitiveId).localeCompare(String(y.primitiveId)),
         ),
@@ -163,6 +185,8 @@ export class EdaAdapter {
     const pcb =
       [
         "get_pcb_info",
+        "add_pcb_component",
+        "sync_pcb_netlist",
         "get_pcb_rules",
         "tighten_pcb_clearance",
         "create_pcb_outline",
@@ -172,6 +196,7 @@ export class EdaAdapter {
         "place_footprint",
         "create_track",
         "create_via",
+        "auto_route_pcb",
         "import_schematic_to_pcb",
       ].includes(request.operation) ||
       (request.operation === "run_design_checks" &&
@@ -186,6 +211,7 @@ export class EdaAdapter {
         "get_component_pins",
         "set_component_pin_nc",
         "connect_pins",
+        "connect_pin_to_net",
         "inspect_nets",
         "create_net_label",
         "set_component_properties",
@@ -208,7 +234,7 @@ export class EdaAdapter {
     switch (request.operation) {
       case "get_connector_info":
         return {
-          connectorVersion: "0.1.11",
+          connectorVersion: "0.3.3",
           editorVersion: a.sys_Environment.getEditorCurrentVersion(),
           document,
         };
@@ -222,6 +248,26 @@ export class EdaAdapter {
           document,
           units: { schematic: "EDA raw coordinate", pcb: "mil" },
         };
+      case 'create_board': {
+        const p=operations.create_board.parse(request.params);
+        const before=await a.dmt_Project.getCurrentProjectInfo();
+        if(before?.uuid!==p.expectedProjectUuid)throw new PilotError('PROJECT_CHANGED','Current project differs from expected project');
+        const previous=new Set((await a.dmt_Board.getAllBoardsInfo()).map(b=>b.name));
+        this.stage('dmt_Board.createBoard');
+        const name=await a.dmt_Board.createBoard();
+        if(!name || previous.has(name))throw new PilotError('CREATE_BOARD_UNCERTAIN','No unique new board identity; enumerate actual boards before any retry',{name});
+        let board;
+        for(let i=0;i<20;i++){
+          board=await a.dmt_Board.getBoardInfo(name);
+          if(board?.schematic?.page?.length===1 && board?.pcb?.uuid)break;
+          await new Promise(resolve=>setTimeout(resolve,250));
+        }
+        if(board?.parentProjectUuid!==p.expectedProjectUuid || board.schematic?.page?.length!==1 || !board.pcb?.uuid)
+          throw new PilotError('BOARD_INCOMPLETE','Board was created but linked documents are not ready',{name,board});
+        const after=await a.dmt_Project.getCurrentProjectInfo();
+        if(after?.uuid!==p.expectedProjectUuid)throw new PilotError('PROJECT_CHANGED','Project changed while creating board',{name,board});
+        return {created:true,board,existingBoardsPreserved:[...previous]};
+      }
       case "open_project_document": {
         const p = operations.open_project_document.parse(request.params);
         const project = await a.dmt_Project.getCurrentProjectInfo();
@@ -544,6 +590,52 @@ export class EdaAdapter {
           ),
         };
       }
+      case 'connect_pin_to_net': {
+        const p=operations.connect_pin_to_net.parse(request.params);
+        const pins=await a.sch_PrimitiveComponent.getAllPinsByPrimitiveId(p.primitiveId);
+        const matches=pins?.filter(pin=>pin.getState_PinNumber()===p.pinNumber);
+        if(matches?.length!==1 || matches[0].getState_PinName()!==p.expectedPinName || matches[0].getState_NoConnected())throw new PilotError('PIN_MISMATCH','Observed non-NC physical pin and exact name required');
+        const pin=matches[0],x=pin.getState_X(),y=pin.getState_Y(),end=p.end;
+        const length=Math.abs(x-end.x)+Math.abs(y-end.y);
+        if((x!==end.x && y!==end.y) || length<10 || length>200 || [x,y,end.x,end.y].some(v=>Math.abs(v/5-Math.round(v/5))>1e-7))throw new PilotError('INVALID_STUB','Require a nonzero 10..200 raw orthogonal, grid-aligned pin stub');
+        const onSegment=(px:number,py:number,ax:number,ay:number,bx:number,by:number)=>Math.abs((px-ax)*(by-ay)-(py-ay)*(bx-ax))<1e-7 && px>=Math.min(ax,bx)-1e-7 && px<=Math.max(ax,bx)+1e-7 && py>=Math.min(ay,by)-1e-7 && py<=Math.max(ay,by)+1e-7;
+        // Any contact with foreign wire geometry is refused before mutation.
+        for(const wire of await a.sch_PrimitiveWire.getAll()){
+          const w=snapshot(wire) as any;if(w.net===p.net)continue;
+          for(let i=2;i<w.line.length;i+=2){const ax=w.line[i-2],ay=w.line[i-1],bx=w.line[i],by=w.line[i+1];
+            const crosses=(x-end.x)*(ay-by)-(y-end.y)*(ax-bx);
+            const orient=(px:number,py:number,qx:number,qy:number,rx:number,ry:number)=>(qx-px)*(ry-py)-(qy-py)*(rx-px);
+            if(onSegment(x,y,ax,ay,bx,by)||onSegment(end.x,end.y,ax,ay,bx,by)||onSegment(ax,ay,x,y,end.x,end.y)||onSegment(bx,by,x,y,end.x,end.y)||(crosses!==0 && orient(x,y,end.x,end.y,ax,ay)*orient(x,y,end.x,end.y,bx,by)<0 && orient(ax,ay,bx,by,x,y)*orient(ax,ay,bx,by,end.x,end.y)<0))throw new PilotError('FOREIGN_WIRE_CONTACT','Pin stub would contact an existing foreign-net wire');
+          }
+        }
+        // Check all other physical pins, including unconnected pins.
+        for(const comp of await a.sch_PrimitiveComponent.getAll()){
+          if(comp.getState_ComponentType()!=='part')continue;
+          const others=await a.sch_PrimitiveComponent.getAllPinsByPrimitiveId(comp.getState_PrimitiveId());
+          if(!others)throw new PilotError('PINS_UNAVAILABLE','Cannot prove stub free of other pins');
+          for(const other of others)if(!(comp.getState_PrimitiveId()===p.primitiveId && other.getState_PinNumber()===p.pinNumber) && onSegment(other.getState_X(),other.getState_Y(),x,y,end.x,end.y))throw new PilotError('OTHER_PIN_CONTACT','Stub would touch another physical pin');
+        }
+        const wire=await a.sch_PrimitiveWire.create([x,y,end.x,end.y],p.net);
+        if(!wire)throw new PilotError('WIRE_UNCERTAIN','Stub did not return an identity; inspect actual state');
+        // The wire is the named electrical connection; the port makes it readable.
+        const port=await a.sch_PrimitiveComponent.createNetPort('BI',p.net,end.x,end.y,end.x<x?180:0);
+        if(!port)throw new PilotError('PORT_UNCERTAIN','Wire may exist; inspect state before correction');
+        return {wire:snapshot(wire),port:snapshot(port),verified:false,coverage:'Physical pin to named wire/port only; complete exported graph must be checked'};
+      }
+      case 'auto_route_pcb': {
+        const p=operations.auto_route_pcb.parse(request.params);
+        const components=await a.pcb_PrimitiveComponent.getAll();
+        const pads=await this.pcbPads();
+        const nets=[...new Set(pads.map(p=>String(p.net)))].sort();
+        if(components.length!==p.expectedComponentCount || JSON.stringify(nets)!==JSON.stringify([...new Set(p.expectedNets)].sort()))throw new PilotError('PCB_INVENTORY_CHANGED','Expected full component/net inventory required');
+        if(await a.pcb_Layer.getTheNumberOfCopperLayers()!==2)throw new PilotError('UNSUPPORTED_STACKUP','This adapter route supports two copper layers');
+        const beforeLines=(await a.pcb_PrimitiveLine.getAll()).map(snapshot),beforeVias=(await a.pcb_PrimitiveVia.getAll()).map(snapshot);
+        if(beforeLines.some((line:any)=>[1,2].includes(line.layer)) || beforeVias.length)throw new PilotError('PCB_HAS_COPPER','This routing action requires an empty copper candidate; it never removes routing');
+        if(typeof a.pcb_Document.autoRouting!=='function')throw new PilotError('UNSUPPORTED','Official autoRouting API unavailable');
+        this.stage('pcb_Document.autoRouting');
+        const result=await a.pcb_Document.autoRouting({RoutingNets:p.expectedNets,layers:[1,2],cornerStyle:0 as EPCB_AutoRoutingCornerStyle,existingPrimitiveMode:'keep' as EPCB_AutoRoutingExistingPrimitiveMode,optimization:1 as EPCB_AutoRoutingOptimization});
+        return {result,verified:false,coverage:'Native routing result only; read actual copper, native DRC, independent checks and persistence before acceptance'};
+      }
       case "set_schematic_sheet_size": {
         const p=operations.set_schematic_sheet_size.parse(request.params);
         const modified=await a.dmt_Schematic.modifySchematicPageTitleBlock(undefined, {
@@ -578,6 +670,21 @@ export class EdaAdapter {
           wires: (await a.sch_PrimitiveWire.getAll()).map(snapshot),
           verified: false,
         };
+      case "delete_schematic_wire": {
+        const p = operations.delete_schematic_wire.parse(request.params);
+        if (p.confirmPrimitiveId !== p.primitiveId)
+          throw new PilotError("DELETE_CONFIRMATION", "Wire primitive confirmation mismatch");
+        const wire = await a.sch_PrimitiveWire.get(p.primitiveId);
+        if (!wire || wire.getState_Net() !== p.expectedNet ||
+          JSON.stringify(wire.getState_Line()) !== JSON.stringify(p.expectedLine))
+          throw new PilotError("WIRE_CHANGED", "Expected wire identity, net or path does not match");
+        const before = snapshot(wire);
+        if (await a.sch_PrimitiveWire.delete(p.primitiveId) !== true)
+          throw new PilotError("DELETE_FAILED", "Native schematic wire delete returned false");
+        if (await a.sch_PrimitiveWire.get(p.primitiveId))
+          throw new PilotError("DELETE_READBACK_MISMATCH", "Deleted wire remains in native readback");
+        return { deleted: true, before };
+      }
       case "modify_schematic_wire": {
         const p = operations.modify_schematic_wire.parse(request.params);
         const wire = await a.sch_PrimitiveWire.get(p.primitiveId);
@@ -608,9 +715,17 @@ export class EdaAdapter {
           verified: false,
         };
       }
-      case "get_pcb_info":
+      case "get_pcb_info": {
+        const copperInventory: Record<string,{observed:boolean;count?:number;error?:string}>={};
+        for(const [name,api] of [['fills',a.pcb_PrimitiveFill],['pours',a.pcb_PrimitivePour],['poured',a.pcb_PrimitivePoured],['regions',a.pcb_PrimitiveRegion],['objects',a.pcb_PrimitiveObject]] as const){
+          if(typeof api?.getAll!=='function'){copperInventory[name]={observed:false};continue;}
+          try{const objects=await api.getAll();copperInventory[name]={observed:true,count:objects.length};}
+          catch(e){copperInventory[name]={observed:false,error:e instanceof Error?e.message:String(e)};}
+        }
         return {
           document,
+          copperInventory,
+          emptyOfUnsupportedObjects:Object.values(copperInventory).every(x=>x.observed && x.count===0),
           units: "mil",
           components: (await a.pcb_PrimitiveComponent.getAll()).map(snapshot),
           pads: (await a.pcb_PrimitivePad.getAll()).map(snapshot),
@@ -636,6 +751,59 @@ export class EdaAdapter {
               "layer 11 line/arc/polyline only; other shapes not evaluated",
           },
         };
+      }
+      case 'add_pcb_component': {
+        const p=operations.add_pcb_component.parse(request.params);
+        const parts=await a.pcb_PrimitiveComponent.getAll();
+        if(parts.some(c=>c.getState_Designator()===p.designator || c.getState_UniqueId()===p.uniqueId))throw new PilotError('COMPONENT_ALREADY_EXISTS','Reconcile the existing schematic-linked footprint before retrying');
+        if(!Object.keys(p.padNets).length)throw new PilotError('PAD_MAP_EMPTY','Every actual footprint pad must have an explicit intended net');
+        if(!(await a.lib_Device.get(p.device.uuid,p.device.libraryUuid)))throw new PilotError('DEVICE_NOT_FOUND','Actual library device required');
+        this.stage('pcb_PrimitiveComponent.create');
+        const component=await a.pcb_PrimitiveComponent.create(p.device,1,100+parts.length*200,100,0);
+        if(!component)throw new PilotError('FOOTPRINT_CREATE_FAILED','Native component creation returned empty');
+        const primitiveId=component.getState_PrimitiveId();
+        const pads=await a.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(primitiveId);
+        if(!pads)throw new PilotError('PADS_UNAVAILABLE','Cannot read actual newly created footprint pads',{primitiveId});
+        if(pads.length!==Object.keys(p.padNets).length || pads.some(pin=>!p.padNets[pin.getState_PadNumber()]))
+          throw new PilotError('FOOTPRINT_PAD_MAP_MISMATCH','New footprint physical pad inventory differs; reconcile before continuing',{primitiveId,pads:pads.map(snapshot)});
+        await a.pcb_PrimitiveComponent.modify(primitiveId,{designator:p.designator,uniqueId:p.uniqueId});
+        for(const pad of pads){const change=pad.toAsync();change.setState_Net(p.padNets[pad.getState_PadNumber()]);await change.done();}
+        await a.pcb_Document.startCalculatingRatline();
+        const fresh=await a.pcb_PrimitiveComponent.get(primitiveId),freshPads=await a.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(primitiveId);
+        if(!freshPads)throw new PilotError('PADS_UNAVAILABLE','Cannot read assigned footprint pads',{primitiveId});
+        if(fresh?.getState_Designator()!==p.designator || fresh.getState_UniqueId()!==p.uniqueId || freshPads.some(pin=>pin.getState_Net()!==p.padNets[pin.getState_PadNumber()]))
+          throw new PilotError('PCB_COMPONENT_READBACK_MISMATCH','Schematic identity or physical pad nets did not persist in native readback',{primitiveId,pads:freshPads.map(snapshot)});
+        return {created:true,component:snapshot(fresh),pads:freshPads.map(snapshot),coverage:'Real library footprint, supplied observed schematic uniqueId/designator and complete physical pad net mapping; full graph/DRC/persistence remain required'};
+      }
+      case 'sync_pcb_netlist': {
+        const p=operations.sync_pcb_netlist.parse(request.params),project=await a.dmt_Project.getCurrentProjectInfo();
+        const board=(project?.data??[]).find((b:any)=>b.pcb?.uuid===p.expectedDocumentUuid && b.schematic?.page?.some((s:any)=>s.uuid===p.schematicPageUuid));
+        if(project?.uuid!==p.expectedProjectUuid || !board)throw new PilotError('BOARD_LINK_MISMATCH','PCB and schematic page must belong to the same observed board');
+        if(await a.pcb_Document.save()!==true)throw new PilotError('SAVE_FAILED','PCB must be saved before reading schematic netlist');
+        const before=(await a.pcb_PrimitiveComponent.getAll()).map(snapshot);
+        await a.dmt_EditorControl.openDocument(p.schematicPageUuid);
+        if((await a.dmt_SelectControl.getCurrentDocumentInfo())?.uuid!==p.schematicPageUuid)throw new PilotError('WRONG_DOCUMENT','Schematic did not become active');
+        this.stage('sch_Netlist.getNetlist(Protel2)');
+        const raw=await a.sch_Netlist.getNetlist('Protel2' as ESYS_NetlistType),expected=parseProtel2(raw);
+        await a.dmt_EditorControl.openDocument(p.expectedDocumentUuid);
+        if((await a.dmt_SelectControl.getCurrentDocumentInfo())?.uuid!==p.expectedDocumentUuid)throw new PilotError('WRONG_DOCUMENT','PCB did not become active');
+        const verify=async()=>{
+          const components=(await a.pcb_PrimitiveComponent.getAll()).map(snapshot),pads=await this.pcbPads();
+          if(JSON.stringify(components.map(c=>c.designator).sort())!==JSON.stringify(expected.components.map(c=>c.ref).sort()))throw new PilotError('PCB_GRAPH_MISMATCH','Actual PCB inventory differs from schematic');
+          const refs=new Map(components.map(c=>[c.primitiveId,c.designator]));
+          const actual=pads.map(pad=>JSON.stringify([refs.get(pad.parentComponentPrimitiveId),pad.padNumber,pad.net])).sort();
+          const target=expected.nets.flatMap(n=>n.pins.map(pin=>JSON.stringify([pin.ref,pin.pin,n.name]))).sort();
+          if(JSON.stringify(actual)!==JSON.stringify(target))throw new PilotError('PCB_GRAPH_MISMATCH','Actual physical pad graph differs from native schematic');
+          return components;
+        };
+        await verify();
+        this.stage('pcb_Net.setNetlist(Protel2)');
+        if(await a.pcb_Net.setNetlist('Protel2' as ESYS_NetlistType,raw)!==true)throw new PilotError('NETLIST_SYNC_FAILED','Official PCB netlist update returned false');
+        const after=await verify();
+        const geometry=(parts:any[])=>parts.map(c=>[c.primitiveId,c.designator,c.x,c.y,c.rotation,c.uniqueId]).sort((x,y)=>String(x[0]).localeCompare(String(y[0])));
+        if(persistenceFingerprint(geometry(before))!==persistenceFingerprint(geometry(after)))throw new PilotError('NETLIST_SYNC_CHANGED_COMPONENTS','Netlist synchronization changed component identities or geometry',{before,after});
+        return {synced:true,sourceDocumentUuid:p.schematicPageUuid,pcbDocumentUuid:p.expectedDocumentUuid,netCount:expected.nets.length,sourceNetlist:raw,coverage:'Native Protel2 source read from linked schematic; full physical pad graph and component anchors checked before and after official PCB netlist synchronization. Native DRC and persistence still required'};
+      }
       case "get_pcb_rules":
         return {
           name: await a.pcb_Drc.getCurrentRuleConfigurationName(),
@@ -980,7 +1148,7 @@ export class EdaAdapter {
           );
         const after = await this.persistenceSnapshot(document.documentType);
         const readbackMatched =
-          JSON.stringify(before) === JSON.stringify(after);
+          persistenceFingerprint(before) === persistenceFingerprint(after);
         if (!readbackMatched)
           throw new PilotError(
             "PERSISTENCE_MISMATCH",
@@ -988,7 +1156,7 @@ export class EdaAdapter {
             { before, after, saved: true, reloaded: true },
           );
         const repeated = await this.persistenceSnapshot(document.documentType);
-        if (JSON.stringify(after) !== JSON.stringify(repeated))
+        if (persistenceFingerprint(after) !== persistenceFingerprint(repeated))
           throw new PilotError(
             "PERSISTENCE_UNSTABLE",
             "Fresh readbacks after reopening do not agree",
@@ -1010,15 +1178,26 @@ export class EdaAdapter {
       }
       case "import_schematic_to_pcb": {
         const p = operations.import_schematic_to_pcb.parse(request.params);
-        if (!(await a.pcb_Document.importChanges(p.schematicUuid)))
+        const before=(await a.pcb_PrimitiveComponent.getAll()).map(snapshot);
+        if(p.force && before.length)throw new PilotError('TARGET_NOT_EMPTY','Automatic import only supports an empty PCB');
+        // Official documentation describes force although the published .d.ts
+        // still exposes only uuid. Observe actual inventory; never assume support.
+        const importer=a.pcb_Document.importChanges.bind(a.pcb_Document) as (uuid?:string,force?:boolean)=>Promise<boolean>;
+        if (!(await importer(p.schematicUuid,p.force)))
           throw new PilotError(
             "IMPORT_FAILED",
             "Official schematic-to-PCB import failed (unlinked PCB requires schematic UUID)",
           );
+        // importChanges can return after opening the native changes dialog.
+        // The user must apply it before the PCB contains the new parts.
+        const components = (await a.pcb_PrimitiveComponent.getAll()).map(snapshot);
         return {
-          imported: true,
-          components: (await a.pcb_PrimitiveComponent.getAll()).map(snapshot),
+          importCommandAccepted: true,
+          components,
           verified: false,
+          forceRequested:p.force,
+          importObserved:components.length>before.length,
+          nextStep: components.length>before.length?'Compare complete footprint/pad graph against the intended schematic':'Import is pending or unsupported; reconcile native dialog and actual inventory before further writes',
         };
       }
       case "export_artifact": {
@@ -1029,7 +1208,15 @@ export class EdaAdapter {
             "Export supports current schematic page or PCB context",
           );
         let file: File | undefined;
-        if (p.kind === "project")
+        if(p.kind==='canvas'){
+          const region=await a.dmt_EditorControl.zoomToAllPrimitives();
+          if(!region)throw new PilotError('RENDER_FAILED','Could not fit actual primitives');
+          await new Promise(resolve=>setTimeout(resolve,300));
+          const blob=await a.dmt_EditorControl.getCurrentRenderedAreaImage();
+          if(!blob)throw new PilotError('RENDER_FAILED','Native canvas image unavailable');
+          file=new File([blob],'CircuitPilot-canvas.png',{type:blob.type||'image/png'});
+        }
+        else if (p.kind === "project")
           file = await a.sys_FileManager.getProjectFile(
             "CircuitPilot",
             undefined,

@@ -1,0 +1,12 @@
+{
+  "inputMinV": 4.75,
+  "inputMaxV": 5.25,
+  "outputV": 12,
+  "currentLimitA": 0.5,
+  "switchingHz": 100000,
+  "efficiencyAssumption": 0.75,
+  "diodeDropAssumptionV": 0.5,
+  "inductorRippleRatio": 0.3,
+  "voltageRippleFraction": 0.03,
+  "outputDisconnect": true
+}

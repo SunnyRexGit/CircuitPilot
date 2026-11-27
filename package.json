@@ -1,6 +1,6 @@
 {
   "name": "circuitpilot",
-  "version": "0.1.11",
+  "version": "0.3.3",
   "private": true,
   "description": "Independent, typed EasyEDA Pro circuit design agent infrastructure",
   "license": "MIT",
@@ -16,6 +16,7 @@
     "test:python": "python -m unittest discover -s engine/tests -v",
     "test:live": "node scripts/live-probe.mjs",
     "example:led": "python scripts/led-report.py",
+    "example:boost": "python scripts/boost-report.py",
     "package:release": "python scripts/package-release.py"
   },
   "dependencies": {

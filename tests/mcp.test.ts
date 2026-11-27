@@ -26,6 +26,30 @@ test("real MCP stdio SDK lists tools and executes real Python planning process",
     const listed = await client.listTools();
     assert(listed.tools.some((t) => t.name === "list_components"));
     assert(listed.tools.some((t) => t.name === "plan_led_circuit"));
+    assert(listed.tools.some((t) => t.name === "plan_boost_circuit"));
+    assert(listed.tools.some((t) => t.name === "audit_boost_netlist"));
+    for(const name of ['plan_from_description','draw_circuit_from_description','verify_circuit_graph','route_pcb_from_description'])
+      assert(listed.tools.some(t=>t.name===name));
+    const natural=await client.callTool({name:'plan_from_description',arguments:{description:'5V供电，LED指示灯，电流上限5mA，30x20mm双层板'}});
+    assert.notEqual(natural.isError,true);
+    assert.equal((natural.structuredContent as any).result.calculations.resistanceOhm,1100);
+    assert.equal((natural.structuredContent as any).result.readyForEda,false);
+    const boost = await client.callTool({
+      name: "plan_boost_circuit",
+      arguments: {
+        inputMinV: 4.75, inputMaxV: 5.25, outputV: 12,
+        currentLimitA: 0.5, switchingHz: 100000,
+        efficiencyAssumption: 0.75, diodeDropAssumptionV: 0.5,
+        inductorRippleRatio: 0.3, voltageRippleFraction: 0.03,
+        outputDisconnect: true,
+      },
+    });
+    assert.notEqual(boost.isError, true);
+    const boostPlan = (boost.structuredContent as any).result;
+    assert.equal(boostPlan.status, "planned-unverified");
+    assert.equal(boostPlan.readyForEda, false);
+    assert.equal(boostPlan.courseSafetyGatePassed, false);
+    assert.equal(boostPlan.calculations.ratedPowerW, 6);
     const result = await client.callTool({
       name: "plan_led_circuit",
       arguments: {

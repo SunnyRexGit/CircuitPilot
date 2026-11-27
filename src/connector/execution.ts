@@ -52,8 +52,9 @@ export class ExecutionGate {
         ),
       );
     const timerId = `circuitpilot-request-${request.id}`;
+    const deadlineMs = request.operation === 'auto_route_pcb' ? 905000 : request.operation === "run_design_checks" ? 110000 : this.timeoutMs;
     return new Promise((resolve, reject) => {
-      const scheduled = this.timers.set(timerId, this.timeoutMs, () => {
+      const scheduled = this.timers.set(timerId, deadlineMs, () => {
         reject(
           new PilotError(
             "NATIVE_API_TIMEOUT",
@@ -61,7 +62,7 @@ export class ExecutionGate {
             {
               operation: request.operation,
               stage: stage(),
-              timeoutMs: this.timeoutMs,
+              timeoutMs: deadlineMs,
               mayHaveApplied: writes.has(request.operation),
             },
           ),

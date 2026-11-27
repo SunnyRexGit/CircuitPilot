@@ -1,0 +1,34 @@
+{
+  "acceptance.json": {
+    "bytes": 4150,
+    "sha256": "c8f592c0f2dd08f878af7ffffa1dfbf74df98ad4a40e5ace69cd6cb489669118"
+  },
+  "bom.csv": {
+    "bytes": 606,
+    "sha256": "79027c3a541ca295b1eed50836189b5d7968767c827e9e3e9b38cb99ef01d08d"
+  },
+  "gerber.zip": {
+    "bytes": 16039,
+    "sha256": "96165259c5b030aedabbad3c9972236556083e935d21905ebd863215ed17bd19"
+  },
+  "netlist.net": {
+    "bytes": 5404,
+    "sha256": "72df770bd486102ab0878bfd596087d7e16872a75509104d9ee92fe172f6d1e5"
+  },
+  "pcb-check-input.json": {
+    "bytes": 17352,
+    "sha256": "92703c44be01901d0cbb98e3d9a6564e3dba81f36021d28bd5b37089720f21e1"
+  },
+  "pcb.png": {
+    "bytes": 85057,
+    "sha256": "a936a9a7e6f06cb05771cd2e09cb5a05c920d22d825f7c9b83d4d96581c73249"
+  },
+  "README.md": {
+    "bytes": 1870,
+    "sha256": "51e785c30a298c308b9c6e43fbb2a5a752b38f0794295f160ce172f57027f994"
+  },
+  "schematic.png": {
+    "bytes": 59700,
+    "sha256": "c4bbf08bbb618856d8adfa7f2deca04de3c6f8f98278c3e8454871072fd779f0"
+  }
+}

@@ -1,0 +1,5 @@
+# Preserve captured output bytes and their published SHA256 hashes on all OSes.
+docs/examples/** -text whitespace=cr-at-eol
+docs/downloads/** -text whitespace=cr-at-eol
+# Native exported netlists contain intentional trailing whitespace.
+docs/examples/*/netlist.net -whitespace

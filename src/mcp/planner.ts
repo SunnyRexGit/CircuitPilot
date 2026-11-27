@@ -5,6 +5,24 @@ export async function planLed(
   params: unknown,
   command: "led" | "led-audit" = "led",
 ): Promise<unknown> {
+  return runPlanner(params, command);
+}
+
+export async function planBoost(params: unknown): Promise<unknown> {
+  return runPlanner(params, "boost");
+}
+export async function planDescription(params: unknown): Promise<unknown> {
+  return runPlanner(params, "describe");
+}
+export async function planPcbRoutes(params:unknown,checkOnly=false):Promise<unknown>{
+  return runPlanner(params,checkOnly?'pcb-check':'pcb-route');
+}
+export async function checkGeneralPcb(params:unknown):Promise<unknown>{return runPlanner(params,'pcb-check-general');}
+
+function runPlanner(
+  params: unknown,
+  command: "led" | "led-audit" | "boost" | "describe" | 'pcb-route' | 'pcb-check' | 'pcb-check-general',
+): Promise<unknown> {
   return new Promise((resolve, reject) => {
     const child = spawn(
       process.env.CIRCUITPILOT_PYTHON ?? "python",
@@ -12,6 +30,7 @@ export async function planLed(
       {
         cwd: fileURLToPath(new URL("../../engine/", import.meta.url)),
         windowsHide: true,
+        env: {...process.env,PYTHONUTF8:'1',PYTHONIOENCODING:'utf-8'},
         stdio: ["pipe", "pipe", "pipe"],
       },
     );

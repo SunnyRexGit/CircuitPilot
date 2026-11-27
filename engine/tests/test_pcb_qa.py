@@ -23,6 +23,41 @@ def fixture():
 
 
 class PcbChecks(unittest.TestCase):
+    def test_general_circle_clearance_removes_only_non_copper_box_corners(self):
+        pcb=fixture();p=next(p for p in pcb['componentPads'] if p['primitiveId']=='R11');p['pad']=['ELLIPSE',1/MIL,1/MIL]
+        t=dict(primitiveId='circle-corner',net='GND',layer=1,lineWidth=.3/MIL,startX=13.5/MIL,startY=14.9/MIL,endX=13.9/MIL,endY=14.5/MIL)
+        pcb['lines'].append(t)
+        def has_issue(result):return any(i['rule']=='TRACK_PAD_CLEARANCE' and i.get('track')=='circle-corner' and i.get('pad')=='R11' for i in result['issues'])
+        self.assertTrue(has_issue(verify_pcb(pcb,NETS,LIMITS)))
+        self.assertFalse(has_issue(verify_pcb(pcb,NETS,LIMITS,allow_vias=True,minimum_width=True)))
+        t.update(startX=13.3/MIL,startY=14.7/MIL,endX=13.7/MIL,endY=14.3/MIL)
+        self.assertTrue(has_issue(verify_pcb(pcb,NETS,LIMITS,allow_vias=True,minimum_width=True)))
+    def test_general_profile_requires_real_via_to_join_layers(self):
+        pcb=fixture()
+        original=next(l for l in pcb['lines'] if l['net']=='LED_A')
+        pcb['lines'].remove(original)
+        def track(a,b,layer):
+            return dict(primitiveId=str((a,b,layer)),net='LED_A',layer=layer,lineWidth=.3/MIL,startX=a[0]/MIL,startY=a[1]/MIL,endX=b[0]/MIL,endY=b[1]/MIL)
+        pcb['lines'] += [track((15,14),(18,14),1),track((18,14),(22,14),2)]
+        # Endpoint SMD pad is TOP only. A via at each layer transition is needed.
+        pcb['vias']=[dict(primitiveId='v1',net='LED_A',x=18/MIL,y=14/MIL,diameter=.7/MIL,holeDiameter=.3/MIL),dict(primitiveId='v2',net='LED_A',x=22/MIL,y=14/MIL,diameter=.7/MIL,holeDiameter=.3/MIL)]
+        pcb['lines'].append(track((22,14),(22.1,14),1))
+        self.assertTrue(verify_pcb(pcb,NETS,LIMITS,allow_vias=True,minimum_width=True)['passed'])
+        pcb['vias'].pop(0)
+        self.assertFalse(verify_pcb(pcb,NETS,LIMITS,allow_vias=True,minimum_width=True)['connectedNets']['LED_A'])
+    def test_general_profile_rejects_thin_annular_ring(self):
+        pcb=fixture();pcb['vias']=[dict(primitiveId='bad',net='VCC',x=8/MIL,y=14/MIL,diameter=.35/MIL,holeDiameter=.3/MIL)]
+        result=verify_pcb(pcb,NETS,LIMITS,allow_vias=True,minimum_width=True)
+        self.assertIn('VIA_DIMENSIONS_OR_NET',{x['rule'] for x in result['issues']})
+    def test_inner_pad_copper_entry_handles_native_snap_but_not_an_open_gap(self):
+        pcb=fixture()
+        # An off-center track still physically enters the 1mm pad copper.
+        target=next(l for l in pcb['lines'] if l['net']=='LED_A')
+        target['endX']-=.05/MIL
+        self.assertTrue(verify_pcb(pcb,NETS,LIMITS)['connectedNets']['LED_A'])
+        # A centerline ending outside the pad remains unconnected.
+        target['endX']-=1/MIL
+        self.assertFalse(verify_pcb(pcb,NETS,LIMITS)['connectedNets']['LED_A'])
     def test_closed_route_passes_independent_geometry_and_inventory(self):
         result=verify_pcb(fixture(),NETS,LIMITS)
         self.assertTrue(result['passed'],result['issues'])

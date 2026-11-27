@@ -4,9 +4,9 @@ import hashlib,json,zipfile
 root=Path(__file__).resolve().parents[1]
 version=json.loads((root/'package.json').read_text(encoding='utf-8'))['version']
 files=[]
-for name in ['README.md','STATUS.md','CHANGELOG.md','SOURCES.md','LICENSE','THIRD_PARTY_NOTICES.md','package.json','package-lock.json','tsconfig.json','.gitignore']:
+for name in ['README.md','ARCHITECTURE.md','STATUS.md','CHANGELOG.md','AGENT_IMPROVEMENTS.md','NATIVE_ACCEPTANCE.md','SOURCES.md','LICENSE','THIRD_PARTY_NOTICES.md','package.json','package-lock.json','tsconfig.json','.gitignore','.gitattributes']:
  files.append(root/name)
-for name in ['src','engine','tests','schemas','examples','scripts','connector','skills','.github']:
+for name in ['src','engine','tests','schemas','examples','scripts','connector','skills','docs','.github']:
  files.extend(p for p in (root/name).rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix!='.pyc')
 out=root/'artifacts'/f'CircuitPilot-{version}-source.zip';out.parent.mkdir(exist_ok=True)
 with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as archive:

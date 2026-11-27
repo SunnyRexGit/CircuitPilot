@@ -1,0 +1,2 @@
+4bade9732f7eca13edb592ac5d25f03baf5a6a90679ba3748ce3402d61ba2e08  CircuitPilot-0.3.3.eext
+5c52f92b405f52b549ee04bf15364d0ad9cdaf664ca30249db14f502c8bde3cf  CircuitPilot-NE555-public-example.zip

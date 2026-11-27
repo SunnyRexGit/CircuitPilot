@@ -1,8 +1,66 @@
 ﻿import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-import { EdaAdapter } from "../src/connector/adapter.js";
+import { EdaAdapter, persistenceFingerprint } from "../src/connector/adapter.js";
 import { validateRequest } from "../src/shared/protocol.js";
+
+test("reload fingerprint tolerates native four-decimal coordinate serialization", () => {
+  const before = { id: "part", x: 5230.956000163996, y: -2134.276899999998 };
+  const after = { id: "part", x: 5230.956, y: -2134.2769 };
+  assert.equal(persistenceFingerprint(before), persistenceFingerprint(after));
+  assert.notEqual(persistenceFingerprint(before), persistenceFingerprint({ ...after, x: 5230.957 }));
+  assert.notEqual(persistenceFingerprint(before), persistenceFingerprint({ ...after, id: "other" }));
+});
+
+test("PCB reload ignores net ordering and serialized hidden metadata coordinates", async () => {
+  let reopened = false;
+  const api = {
+    dmt_SelectControl: { getCurrentDocumentInfo: async () => ({ uuid: "pcb", tabId: "tab", documentType: 3 }) },
+    pcb_Document: { save: async () => true },
+    pcb_PrimitiveComponent: { getAll: async () => [] },
+    pcb_Net: { getAllNets: async () => reopened ? [{ net: "A", length: 100.0001 }, { net: "B", length: 30 }] : [{ net: "B", length: 30 }, { net: "A", length: 100 }] },
+    pcb_Layer: { getTheNumberOfCopperLayers: async () => 2 },
+    pcb_PrimitiveLine: { getAll: async () => [] },
+    pcb_PrimitiveVia: { getAll: async () => [] },
+    pcb_PrimitiveArc: { getAll: async () => [] },
+    pcb_PrimitivePolyline: { getAll: async () => [] },
+    pcb_PrimitiveAttribute: { getAll: async () => [{
+      getState_PrimitiveId: () => "hidden-device",
+      getState_PrimitiveType: () => "Attribute",
+      getState_X: () => reopened ? 0 : 473.255999836,
+      getState_Y: () => reopened ? 0 : -3753.96880000003,
+      getState_KeyVisible: () => false,
+      getState_ValueVisible: () => false,
+    }] },
+    dmt_EditorControl: {
+      closeDocument: async () => true,
+      openDocument: async () => { reopened = true; return "tab"; },
+      waitForDocumentReady: async () => true,
+    },
+  } as unknown as typeof eda;
+  const result = await new EdaAdapter(api).execute(validateRequest({
+    id: randomUUID(), operation: "reload_and_verify",
+    params: { operationId: randomUUID(), expectedDocumentUuid: "pcb" },
+  })) as { readbackMatched: boolean };
+  assert.equal(result.readbackMatched, true);
+});
+
+test("PCB import reports a pending native apply instead of claiming completion", async () => {
+  const api = {
+    dmt_SelectControl: { getCurrentDocumentInfo: async () => ({ uuid: "pcb", documentType: 3 }) },
+    pcb_Document: { importChanges: async () => true },
+    pcb_PrimitiveComponent: { getAll: async () => [] },
+  } as unknown as typeof eda;
+  const result = (await new EdaAdapter(api).execute(validateRequest({
+    id: randomUUID(),
+    operation: "import_schematic_to_pcb",
+    params: { operationId: randomUUID(), expectedDocumentUuid: "pcb", schematicUuid: "sch" },
+  }))) as Record<string, unknown>;
+  assert.equal(result.importCommandAccepted, true);
+  assert.equal(result.verified, false);
+  assert.deepEqual(result.components, []);
+  assert.equal("imported" in result, false);
+});
 
 test("adapter document guard blocks mutation after focus changes", async () => {
   let called = false;
@@ -456,4 +514,53 @@ test("create page returns created identity on partial rename failure and rejects
       e.details.createdPageUuid === "created-page",
   );
   assert.equal(creates, 1);
+});
+
+test("schematic wire deletion requires exact observed identity, net and geometry, then reads absence", async () => {
+  let exists = true;
+  let deletes = 0;
+  const wire = {
+    getState_PrimitiveId: () => "wire-1",
+    getState_Net: () => "VOUT",
+    getState_Line: () => [10, 20, 30, 20],
+  };
+  const api = {
+    dmt_SelectControl: { getCurrentDocumentInfo: async () => ({ uuid: "doc", documentType: 1 }) },
+    sch_PrimitiveWire: {
+      get: async () => exists ? wire : undefined,
+      delete: async () => { deletes++; exists = false; return true; },
+    },
+  } as unknown as typeof eda;
+  const params = {
+    operationId: randomUUID(), expectedDocumentUuid: "doc", primitiveId: "wire-1",
+    confirmPrimitiveId: "wire-1", expectedNet: "VOUT", expectedLine: [10, 20, 30, 20],
+  };
+  const run = (p: typeof params) => new EdaAdapter(api).execute(validateRequest({
+    id: randomUUID(), operation: "delete_schematic_wire", params: p,
+  }));
+  await assert.rejects(() => run({ ...params, confirmPrimitiveId: "other" }), (e: any) => e.code === "DELETE_CONFIRMATION");
+  await assert.rejects(() => run({ ...params, expectedNet: "OTHER" }), (e: any) => e.code === "WIRE_CHANGED");
+  await assert.rejects(() => run({ ...params, expectedLine: [10, 20, 31, 20] }), (e: any) => e.code === "WIRE_CHANGED");
+  assert.equal(deletes, 0);
+  const result = await run(params) as { deleted: boolean; before: { primitiveId: string } };
+  assert.equal(result.deleted, true);
+  assert.equal(result.before.primitiveId, "wire-1");
+  assert.equal(deletes, 1);
+});
+
+test("schematic wire deletion does not claim success when native readback still contains it", async () => {
+  const wire = {
+    getState_PrimitiveId: () => "wire-1",
+    getState_Net: () => "VOUT",
+    getState_Line: () => [10, 20, 30, 20],
+  };
+  const api = {
+    dmt_SelectControl: { getCurrentDocumentInfo: async () => ({ uuid: "doc", documentType: 1 }) },
+    sch_PrimitiveWire: { get: async () => wire, delete: async () => true },
+  } as unknown as typeof eda;
+  await assert.rejects(() => new EdaAdapter(api).execute(validateRequest({
+    id: randomUUID(), operation: "delete_schematic_wire",
+    params: { operationId: randomUUID(), expectedDocumentUuid: "doc", primitiveId: "wire-1",
+      confirmPrimitiveId: "wire-1", expectedNet: "VOUT", expectedLine: [10, 20, 30, 20] },
+  })), (e: any) => e.code === "DELETE_READBACK_MISMATCH");
 });

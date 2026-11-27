@@ -3,8 +3,10 @@ dist/
 artifacts/
 runtime/
 reports/
+deliverables/
 .npm-cache/
 __pycache__/
 *.pyc
 .env
+.env.*
 *.log

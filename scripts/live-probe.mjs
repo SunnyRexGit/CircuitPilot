@@ -39,10 +39,11 @@ try {
     info.document.uuid !== snapshot.document?.uuid
   )
     throw new Error("Readback did not establish a real schematic page");
-  // Empty pages prove connectivity only; milestone calls for actual component observations.
-  if (snapshot.components.length === 0)
+  // A drawing sheet is returned as a component on an otherwise empty page.
+  // M1 requires at least one actual placed circuit part, not just the title block.
+  if (!snapshot.components.some((component) => component.componentType !== "sheet"))
     throw new Error(
-      "Schematic page contains no components; nonempty real list still needed for M1",
+      "Schematic page contains no circuit parts; a drawing sheet alone does not satisfy M1",
     );
   report.status = "live-read-verified";
 } catch (error) {
